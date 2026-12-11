@@ -1,0 +1,3035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KFC Partners V4 — Food Assets, Express Delivery & Admin Hub</title>
+  <style>
+    :root {
+      --bg-void: #08090c;
+      --bg-card: #12141a;
+      --bg-card-alt: #161922;
+      --bg-input: #191c24;
+      --border-subtle: #232630;
+      --border-glow: rgba(228, 0, 43, 0.35);
+      --text-primary: #f4f5f8;
+      --text-secondary: #8e95a5;
+      --text-muted: #646b7a;
+      --kfc-red: #e4002b;
+      --kfc-crimson: #9b2266;
+      --royal-blue: #3b5bfd;
+      --gold: #f59e0b;
+      --emerald: #10b981;
+      --grad-cta: linear-gradient(90deg, #e4002b 0%, #9b2266 50%, #3b5bfd 100%);
+      --grad-header-pill: linear-gradient(90deg, #e4002b 0%, #3b5bfd 100%);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      min-height: 100dvh;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(228, 0, 43, 0.16) 0%, rgba(8, 9, 12, 0.94) 55%),
+        linear-gradient(180deg, rgba(8, 9, 12, 0.86) 0%, rgba(8, 9, 12, 0.97) 100%),
+        url('https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+      color: var(--text-primary);
+    }
+
+    .hidden { display: none !important; }
+
+    /* App Container */
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: rgba(10, 11, 15, 0.95);
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Sticky Top Dark Header (Matching Screenshot 1000108424) */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 12, 16, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 14px 8px;
+    }
+
+    .top-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #e4002b 0%, #1a1d26 100%);
+      border: 1px solid rgba(228, 0, 43, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      color: #fff;
+      box-shadow: 0 0 14px rgba(228, 0, 43, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-title-wrap {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ff5c77 0%, #f4f5f8 55%, #7c93ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Festive / Vibrant Lights Garland Strip under Header */
+    .garland-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 14px;
+      background: #0d0f14;
+      border-bottom: 1px solid #1d2029;
+      overflow: hidden;
+    }
+
+    .garland-bulbs {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .bulb {
+      width: 6px;
+      height: 8px;
+      border-radius: 50% 50% 60% 60%;
+      animation: bulbPulse 1.8s infinite alternate;
+    }
+    .bulb:nth-child(4n+1) { background: #e4002b; box-shadow: 0 0 6px #e4002b; }
+    .bulb:nth-child(4n+2) { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: #10b981; box-shadow: 0 0 6px #10b981; animation-delay: 0.8s; }
+    .bulb:nth-child(4n+4) { background: #3b5bfd; box-shadow: 0 0 6px #3b5bfd; animation-delay: 1.2s; }
+
+    @keyframes bulbPulse {
+      0% { opacity: 0.55; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Pill Buttons */
+    .btn-header-pill {
+      background: var(--grad-header-pill);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 3px 12px rgba(228, 0, 43, 0.35);
+      flex-shrink: 0;
+    }
+
+    .btn-icon-dark {
+      background: #181b23;
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-gradient-cta {
+      width: 100%;
+      background: var(--grad-cta);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(228, 0, 43, 0.35), 0 4px 14px rgba(59, 91, 253, 0.28);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-gradient-cta:active {
+      transform: scale(0.985);
+    }
+
+    .btn-secondary-dark {
+      background: #1b1f29;
+      color: #f4f5f8;
+      border: 1px solid #2b303e;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    /* Dark Elevated Card (Screenshot Style) */
+    .dark-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .dark-card-glow {
+      background: linear-gradient(180deg, #141720 0%, #101218 100%);
+      border: 1px solid rgba(228, 0, 43, 0.32);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(228, 0, 43, 0.12);
+    }
+
+    /* Form Controls */
+    .field-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .dark-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid #272b37;
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 15px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .dark-input::placeholder {
+      color: #555c6b;
+    }
+
+    .dark-input:focus {
+      border-color: #e4002b;
+      box-shadow: 0 0 0 3px rgba(228, 0, 43, 0.18);
+    }
+
+    /* Auth Segmented Toggle */
+    .auth-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #0d0f14;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+
+    .auth-toggle-btn {
+      padding: 9px;
+      border-radius: 9px;
+      border: none;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .auth-toggle-btn.active {
+      background: var(--grad-cta);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(228, 0, 43, 0.35);
+    }
+
+    /* Install App Banner (Matching Screenshot Bottom Card) */
+    .install-banner {
+      background: #13161e;
+      border: 1px solid #262a36;
+      border-radius: 16px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .install-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #1b1e29, #0c0d12);
+      border: 1px solid rgba(228, 0, 43, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 12px;
+      color: #ff4d6d;
+      flex-shrink: 0;
+    }
+
+    /* Fixed Bottom Dark Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      z-index: 45;
+      background: rgba(11, 12, 16, 0.98);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 7px 4px 9px;
+    }
+
+    .nav-tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 2px;
+      position: relative;
+    }
+
+    .nav-tab-btn.active {
+      color: #ff4d6d;
+    }
+
+    .nav-tab-btn.active::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      width: 24px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: var(--grad-cta);
+    }
+
+    .nav-tab-pill-center {
+      background: linear-gradient(135deg, #f59e0b 0%, #e4002b 100%);
+      color: #0b0c10;
+      border-radius: 10px;
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Content Padding above Fixed Nav */
+    .main-scroll-area {
+      flex: 1;
+      padding: 12px 12px 92px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Network Selection Cards (Real MTN & Airtel Brand Badges) */
+    .network-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .network-card {
+      background: #171a23;
+      border: 1.5px solid #282c3a;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      color: var(--text-primary);
+      text-align: left;
+    }
+
+    .network-card.selected-mtn {
+      border-color: #ffcc00;
+      background: rgba(255, 204, 0, 0.12);
+      box-shadow: 0 0 12px rgba(255, 204, 0, 0.22);
+    }
+
+    .network-card.selected-airtel {
+      border-color: #e40000;
+      background: rgba(228, 0, 0, 0.14);
+      box-shadow: 0 0 12px rgba(228, 0, 0, 0.25);
+    }
+
+    /* Badges & Tags */
+    .badge-red {
+      background: rgba(228, 0, 43, 0.18);
+      color: #ff6b86;
+      border: 1px solid rgba(228, 0, 43, 0.4);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-gold {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-green {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(4, 5, 8, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 400px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: #13151d;
+      border: 1px solid #2b3040;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Scanner Laser Animation */
+    .scanner-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      background: #090a0e;
+    }
+
+    .scanner-laser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #10b981, #34d399, #10b981, transparent);
+      box-shadow: 0 0 12px #10b981;
+      animation: laserSweep 1.6s ease-in-out infinite;
+    }
+
+    @keyframes laserSweep {
+      0%, 100% { top: 8%; }
+      50% { top: 88%; }
+    }
+
+    /* Toast */
+    .toast-stack {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 400px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      background: #181b24;
+      border: 1px solid #303646;
+      border-left: 4px solid #10b981;
+      color: #f4f5f8;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+    }
+
+    .toast-item.error {
+      border-left-color: #e4002b;
+    }
+
+    /* 4-second Processing Spinner */
+    .spin-ring {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.12);
+      border-top-color: #e4002b;
+      border-right-color: #3b5bfd;
+      animation: spinAnim 0.8s linear infinite;
+      margin: 0 auto 10px;
+    }
+
+    @keyframes spinAnim {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Toast Notifications -->
+    <div id="toast-stack" class="toast-stack"></div>
+
+    <!-- 4-Second Registration Processing Overlay -->
+    <div id="reg-processing-overlay" class="modal-backdrop hidden" style="z-index: 90;">
+      <div class="modal-box" style="max-width: 320px; text-align: center;">
+        <div class="spin-ring"></div>
+        <div class="badge-red" style="display:inline-block; margin-bottom:6px;">KFC PARTNERS V4</div>
+        <h3 style="margin: 4px 0; font-size: 18px; font-weight: 900; letter-spacing: 0.5px;">procesing.....</h3>
+        <p style="margin: 0 0 10px; font-size: 12px; color: var(--text-secondary);">Creating wallet &amp; crediting 7,500 UGX bonus...</p>
+        <div style="width:100%; height:7px; background:#1e222d; border-radius:99px; overflow:hidden;">
+          <div id="reg-progress-bar" style="width:0%; height:100%; background:var(--grad-cta);"></div>
+        </div>
+        <p id="reg-countdown-text" style="margin:8px 0 0; font-size:11px; font-family:monospace; color:#fbbf24;">4s remaining...</p>
+      </div>
+    </div>
+
+    <!-- TOP STICKY DARK HEADER -->
+    <header class="top-header">
+      <div class="top-header-row">
+        <div class="brand-cluster">
+          <div class="brand-emblem">KFC</div>
+          <div class="brand-title-wrap">
+            <div class="brand-title">KFC PARTNERS V4</div>
+            <div id="header-sub-text" class="brand-sub">27% Daily Yield • 7-Day Food Assets</div>
+          </div>
+        </div>
+
+        <div id="header-right-actions" style="display:flex; align-items:center; gap:6px;">
+          <button type="button" onclick="openBranchesModal()" class="btn-icon-dark" title="Branches & HQ">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Branches</span>
+          </button>
+          <button type="button" id="header-auth-pill" onclick="handleHeaderAction()" class="btn-header-pill">
+            <span>Sign In</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- FESTIVE ACCENT LIGHTS BAR (Matching Screenshot) -->
+    <div class="garland-bar">
+      <div class="garland-bulbs">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      </div>
+      <div id="promo-countdown-strip" style="font-size:10px; font-weight:800; color:#34d399; font-family:monospace;">
+        FREE DELIVERY: 05d 23h 59m 59s
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         1. AUTHENTICATION VIEW (STYLED AFTER SCREENSHOT 1000108424.jpg)
+    ==================================================================== -->
+    <section id="auth-view" class="main-scroll-area">
+      <div class="dark-card-glow">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e4002b" stroke-width="2.3">
+              <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+              <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+              <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+            </svg>
+            <h1 id="auth-card-heading" style="margin:0; font-size:18px; font-weight:900; color:#fff;">Partner Portal</h1>
+          </div>
+          <span id="auth-bonus-pill" class="badge-gold">+7,500 UGX BONUS</span>
+        </div>
+
+        <p style="margin:0 0 12px; font-size:12px; color:var(--text-secondary); line-height:1.45;">
+          Welcome back — sign in or create your KFC Partners account to earn <strong style="color:#fff;">27% daily yield</strong> and claim <strong style="color:#fbbf24;">7,500 UGX</strong> instantly.
+        </p>
+
+        <!-- KFC Building Showcase Banner inside Auth Card -->
+        <div style="border-radius:13px; overflow:hidden; border:1px solid #262a36; margin-bottom:14px; background:#0d0f14;">
+          <div style="position:relative; height:106px;">
+            <img
+              src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80"
+              onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22240%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23141720%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%23e4002b%22 font-family=%22sans-serif%22 font-size=%2226%22 font-weight=%22bold%22 text-anchor=%22middle%22>KFC FLAGSHIP BUILDING HUB</text></svg>';"
+              alt="KFC Flagship Restaurant Building"
+              style="width:100%; height:100%; object-fit:cover; display:block;"
+            />
+            <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,9,12,0.15) 0%, rgba(8,9,12,0.88) 100%); display:flex; align-items:flex-end; justify-content:space-between; padding:9px 11px;">
+              <div>
+                <span class="badge-red" style="font-size:9px;">OFFICIAL KFC BUILDING</span>
+                <div style="font-size:12px; font-weight:800; color:#fff; margin-top:3px;">Kololo HQ &amp; Regional Outlets</div>
+              </div>
+              <span class="badge-green" style="font-size:9px;">OPEN 24/7</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sign In / Register Switch -->
+        <div class="auth-toggle">
+          <button type="button" id="btn-mode-login" class="auth-toggle-btn active" onclick="setAuthMode('login')">Sign In</button>
+          <button type="button" id="btn-mode-register" class="auth-toggle-btn" onclick="setAuthMode('register')">Create Account</button>
+        </div>
+
+        <!-- SIGN IN FORM -->
+        <form id="login-form" onsubmit="handleLoginSubmit(event)" style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <label class="field-label" for="login-phone">PHONE NUMBER</label>
+            <input type="tel" id="login-phone" class="dark-input" required placeholder="e.g. 0758878297" />
+          </div>
+          <div>
+            <label class="field-label" for="login-password">PASSWORD</label>
+            <input type="password" id="login-password" class="dark-input" required placeholder="Enter password" />
+          </div>
+          <button type="submit" class="btn-gradient-cta" style="margin-top:4px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Sign In</span>
+          </button>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="register-form" class="hidden" onsubmit="handleRegisterSubmit(event)" style="display:flex; flex-direction:column; gap:11px;">
+          <div>
+            <label class="field-label" for="reg-name">FULL NAME</label>
+            <input type="text" id="reg-name" class="dark-input" required placeholder="e.g. Sarah Namukasa" />
+          </div>
+          <div>
+            <label class="field-label" for="reg-phone">PHONE NUMBER</label>
+            <input type="tel" id="reg-phone" class="dark-input" required placeholder="e.g. 0771234567" />
+          </div>
+          <div>
+            <label class="field-label" for="reg-password">CREATE PASSWORD</label>
+            <input type="password" id="reg-password" class="dark-input" required minlength="4" placeholder="Minimum 4 characters" />
+          </div>
+          <div>
+            <label class="field-label" for="reg-ref">INVITATION CODE (OPTIONAL)</label>
+            <input type="text" id="reg-ref" class="dark-input" placeholder="e.g. KFC4821" style="text-transform:uppercase;" />
+          </div>
+          <button type="submit" class="btn-gradient-cta" style="margin-top:4px;">
+            <span>Register &amp; Claim 7,500 UGX</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Install App Card (Matching Screenshot Bottom Card) -->
+      <div id="install-app-banner" class="install-banner">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <div class="install-icon-box">KFC</div>
+          <div style="min-width:0;">
+            <div style="font-size:12px; font-weight:800; color:#fff;">Install KFC Partners V4</div>
+            <div style="font-size:10px; color:var(--text-secondary); line-height:1.3;">Open it like an app, straight from your home screen.</div>
+          </div>
+        </div>
+        <button type="button" onclick="showToast('Tap your browser menu → Add to Home Screen to install!')" class="btn-header-pill" style="padding:8px 13px;">Install</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         2. DASHBOARD VIEWS (LOGGED IN)
+    ==================================================================== -->
+    <main id="dashboard-view" class="main-scroll-area hidden">
+
+      <!-- TAB 1: HOME / INVEST (12 KFC 7-DAY PLANS AT 27% DAILY) -->
+      <section id="view-invest" style="display:flex; flex-direction:column; gap:12px;">
+        <!-- Wallet Hero Card -->
+        <div class="dark-card-glow">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
+            <div>
+              <div style="font-size:10px; font-weight:800; letter-spacing:0.8px; color:var(--text-secondary); text-transform:uppercase;">
+                AVAILABLE WALLET BALANCE
+              </div>
+              <div style="display:flex; align-items:baseline; gap:6px; margin-top:4px;">
+                <span style="font-size:12px; font-weight:800; color:#fbbf24;">UGX</span>
+                <span id="dash-balance" style="font-size:26px; font-weight:900; color:#fff; letter-spacing:-0.5px;">7,500</span>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <span id="dash-rate-badge" class="badge-green">27% DAILY YIELD</span>
+              <div id="dash-cycle-text" style="font-size:10px; color:var(--text-secondary); margin-top:5px;">7-Day Cycle (189% Total)</div>
+            </div>
+          </div>
+
+          <!-- 3 Mini Metrics -->
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid var(--border-subtle); text-align:center;">
+            <div style="background:#0d0f14; border:1px solid #1f232e; border-radius:11px; padding:7px 4px;">
+              <div style="font-size:9px; color:var(--text-secondary); text-transform:uppercase;">Active Plans</div>
+              <div id="stat-active-plans" style="font-size:13px; font-weight:800; color:#fff; margin-top:2px;">0</div>
+            </div>
+            <div style="background:#0d0f14; border:1px solid #1f232e; border-radius:11px; padding:7px 4px;">
+              <div style="font-size:9px; color:var(--text-secondary); text-transform:uppercase;">24h Income</div>
+              <div id="stat-24h-income" style="font-size:13px; font-weight:800; color:#34d399; margin-top:2px;">+0</div>
+            </div>
+            <div style="background:#0d0f14; border:1px solid #1f232e; border-radius:11px; padding:7px 4px;">
+              <div style="font-size:9px; color:var(--text-secondary); text-transform:uppercase;">Team Bonus</div>
+              <div id="stat-team-bonus" style="font-size:13px; font-weight:800; color:#fbbf24; margin-top:2px;">+0</div>
+            </div>
+          </div>
+
+          <!-- Deposit & Withdraw Actions -->
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
+            <button type="button" onclick="openDepositModal()" class="btn-gradient-cta" style="padding:10px 8px; font-size:12px;">
+              <span>+ Deposit (Min 100k)</span>
+            </button>
+            <button type="button" onclick="openWithdrawModal()" class="btn-secondary-dark" style="padding:10px 8px; font-size:12px;">
+              <span>Withdraw (12% Fee)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Investments with Live 24-Hour Countdown -->
+        <div id="active-investments-card" class="dark-card hidden">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <span style="font-size:12px; font-weight:800; color:#fff;">Active 7-Day Plans (24h Timer)</span>
+            <span id="active-plans-pill" class="badge-red">0</span>
+          </div>
+          <div id="active-investments-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <!-- 12 KFC 7-Day Food Assets Header -->
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:2px 2px;">
+          <div>
+            <div style="font-size:15px; font-weight:900; color:#fff;">KFC 7-Day Food Assets</div>
+            <div style="font-size:11px; color:var(--text-secondary);">12 Tiers (100k – 5,000k UGX) • 27% every 24h</div>
+          </div>
+          <span class="badge-gold">7 DAYS</span>
+        </div>
+
+        <div id="products-grid" style="display:flex; flex-direction:column; gap:11px;"></div>
+      </section>
+
+      <!-- TAB 2: EXPRESS DELIVERY & OFFICIAL RECEIPTS -->
+      <section id="view-delivery" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="dark-card-glow">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span id="del-offer-badge" class="badge-green">6-DAY FREE DELIVERY ACTIVE</span>
+            <span id="del-timer-pill" style="font-family:monospace; font-size:11px; font-weight:800; color:#fbbf24;">05d 23h 59m 59s</span>
+          </div>
+          <h2 style="margin:8px 0 4px; font-size:17px; font-weight:900; color:#fff;">KFC Express Delivery &amp; Receipts</h2>
+          <p style="margin:0; font-size:11px; color:var(--text-secondary); line-height:1.4;">
+            Enter or pin your location to order KFC meals and generate an Official KFC Delivery Receipt. Standard 40,000 UGX transport fee is waived during the 6-day promo.
+          </p>
+        </div>
+
+        <div class="dark-card" style="display:flex; flex-direction:column; gap:9px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <label class="field-label" style="margin:0;" for="delivery-location">DELIVERY LOCATION</label>
+            <button type="button" onclick="pinGpsLocation()" class="btn-icon-dark" style="padding:4px 9px; font-size:10px;">Pin GPS</button>
+          </div>
+          <input type="text" id="delivery-location" class="dark-input" placeholder="e.g. Kololo / Mbarara / Entebbe Road" oninput="renderDeliverySummary()" />
+          <div id="delivery-fee-banner" style="font-size:11px; color:#34d399; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); border-radius:10px; padding:8px 10px;">
+            Free Delivery Offer Active: Transport Fee is 0 UGX.
+          </div>
+        </div>
+
+        <div id="delivery-meals-list" style="display:flex; flex-direction:column; gap:9px;"></div>
+
+        <div class="dark-card" style="border-color:rgba(228,0,43,0.45); display:flex; flex-direction:column; gap:9px;">
+          <div style="font-size:12px; font-weight:800; color:#fff;">Order &amp; Receipt Summary</div>
+          <div id="delivery-cart-box" style="font-size:12px; color:var(--text-secondary);">No meals added yet.</div>
+          <div style="border-top:1px solid var(--border-subtle); padding-top:8px; display:flex; flex-direction:column; gap:4px; font-size:12px;">
+            <div style="display:flex; justify-content:space-between;">
+              <span style="color:var(--text-secondary);">Meals Subtotal:</span>
+              <strong id="del-sub-val" style="color:#fff;">0 UGX</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span style="color:var(--text-secondary);">Transport Fee:</span>
+              <strong id="del-fee-val" style="color:#34d399;">0 UGX (FREE)</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:14px; padding-top:4px; border-top:1px solid var(--border-subtle);">
+              <span style="font-weight:800;">Total Payable:</span>
+              <strong id="del-tot-val" style="color:#ff5c77;">0 UGX</strong>
+            </div>
+          </div>
+          <button type="button" onclick="submitDeliveryOrder()" class="btn-gradient-cta">Place Order &amp; Generate Receipt</button>
+        </div>
+
+        <div class="dark-card" style="display:flex; flex-direction:column; gap:8px;">
+          <div style="font-size:12px; font-weight:800; color:#fff;">My Official Delivery Receipts</div>
+          <div id="user-receipts-list" style="display:flex; flex-direction:column; gap:7px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PUBLIC WITHDRAWAL PROOF SCANNER (+200 UGX) -->
+      <section id="view-proofs" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="dark-card-glow">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span class="badge-green">PUBLIC PROOF WALL • +200 UGX</span>
+            <span class="badge-gold">ANTI-FRAUD SCAN</span>
+          </div>
+          <h2 style="margin:8px 0 4px; font-size:17px; font-weight:900; color:#fff;">Withdrawal Proof Scanner</h2>
+          <p style="margin:0; font-size:11px; color:var(--text-secondary); line-height:1.4;">
+            Verified against your real withdrawal records. Upload your payout screenshot to scan &amp; earn <strong style="color:#fbbf24;">+200 UGX</strong> publicly.
+          </p>
+        </div>
+
+        <div class="dark-card" style="display:flex; flex-direction:column; gap:10px;">
+          <div id="proof-status-alert" style="font-size:11px; font-weight:700; padding:9px 10px; border-radius:10px; background:#191c24; color:var(--text-secondary);">
+            Checking withdrawal records...
+          </div>
+
+          <form onsubmit="handleProofScan(event)" style="display:flex; flex-direction:column; gap:10px;">
+            <div>
+              <label class="field-label" for="proof-wdr-select">SELECT YOUR REAL WITHDRAWAL</label>
+              <select id="proof-wdr-select" class="dark-input"></select>
+            </div>
+            <div>
+              <label class="field-label" for="proof-ref-input">TRANSACTION ID SHOWN ON RECEIPT</label>
+              <input type="text" id="proof-ref-input" class="dark-input" required placeholder="e.g. MOMO-9834120" />
+            </div>
+            <div>
+              <label class="field-label" for="proof-img-file">UPLOAD PAYOUT SCREENSHOT</label>
+              <input type="file" id="proof-img-file" accept="image/*" required onchange="onProofFileSelected(event)" class="dark-input" style="padding:8px; font-size:12px;" />
+            </div>
+            <div id="proof-scan-preview-box" class="scanner-frame hidden">
+              <img id="proof-scan-img" src="" alt="Proof preview" style="width:100%; height:160px; object-fit:contain; display:block;" />
+              <div id="proof-scan-laser" class="scanner-laser hidden"></div>
+              <div id="proof-scan-caption" class="hidden" style="position:absolute; bottom:8px; left:8px; right:8px; background:rgba(8,9,12,0.88); color:#34d399; font-size:11px; font-weight:800; padding:6px 8px; border-radius:8px; text-align:center;">
+                Scanning proof &amp; verifying payout record...
+              </div>
+            </div>
+            <button type="submit" id="proof-scan-btn" class="btn-gradient-cta">Scan Proof &amp; Claim +200 UGX</button>
+          </form>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:0 2px;">
+          <span style="font-size:12px; font-weight:800; color:#fff;">Public Verified Proofs</span>
+          <span id="public-proofs-total" class="badge-gold">0</span>
+        </div>
+        <div id="public-proofs-list" style="display:flex; flex-direction:column; gap:9px;"></div>
+      </section>
+
+      <!-- TAB 4: INVITE COMMISSIONS & CHAT WITH MANAGER -->
+      <section id="view-team" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="dark-card-glow" style="display:flex; flex-direction:column; gap:11px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div>
+              <h2 style="margin:0; font-size:17px; font-weight:900; color:#fff;">Invite &amp; Earn Commissions</h2>
+              <div id="invite-sub-label" style="font-size:11px; color:var(--text-secondary); margin-top:2px;">+100 UGX signup bonus + 3-level deposit commissions</div>
+            </div>
+            <span class="badge-red">LV1 • LV2 • LV3</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center;">
+            <div style="background:#171a23; border:1px solid rgba(228,0,43,0.4); border-radius:12px; padding:9px 4px;">
+              <div style="font-size:10px; font-weight:800; color:#ff5c77;">LEVEL 1</div>
+              <div id="comm-lv1-val" style="font-size:17px; font-weight:900; color:#fff; margin:2px 0;">10%</div>
+              <div style="font-size:9px; color:var(--text-secondary);">Direct Invite</div>
+            </div>
+            <div style="background:#171a23; border:1px solid rgba(245,158,11,0.4); border-radius:12px; padding:9px 4px;">
+              <div style="font-size:10px; font-weight:800; color:#fbbf24;">LEVEL 2</div>
+              <div id="comm-lv2-val" style="font-size:17px; font-weight:900; color:#fff; margin:2px 0;">5%</div>
+              <div style="font-size:9px; color:var(--text-secondary);">2nd Gen</div>
+            </div>
+            <div style="background:#171a23; border:1px solid rgba(59,91,253,0.4); border-radius:12px; padding:9px 4px;">
+              <div style="font-size:10px; font-weight:800; color:#7c93ff;">LEVEL 3</div>
+              <div id="comm-lv3-val" style="font-size:17px; font-weight:900; color:#fff; margin:2px 0;">1%</div>
+              <div style="font-size:9px; color:var(--text-secondary);">3rd Gen</div>
+            </div>
+          </div>
+
+          <div style="background:#0d0f14; border:1px solid var(--border-subtle); border-radius:12px; padding:10px;">
+            <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:6px;">
+              <span style="color:var(--text-secondary);">Your Referral Code:</span>
+              <strong id="team-ref-code" style="color:#fbbf24; font-family:monospace;">KFC0000</strong>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="team-ref-link" class="dark-input" readonly style="font-size:11px; padding:8px 10px; font-family:monospace;" />
+              <button type="button" onclick="copyInviteLink()" class="btn-header-pill" style="padding:8px 13px;">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat with Manager (Private Replies from Admin) -->
+        <div class="dark-card" style="display:flex; flex-direction:column; gap:9px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:13px; font-weight:800; color:#fff;">Chat with Manager</span>
+            <span class="badge-green">PRIVATE THREAD</span>
+          </div>
+          <div id="manager-chat-messages" style="max-height:190px; overflow-y:auto; display:flex; flex-direction:column; gap:7px; background:#0d0f14; border:1px solid var(--border-subtle); border-radius:12px; padding:10px;">
+            <div style="font-size:11px; color:var(--text-muted); text-align:center;">No messages yet. Message the Manager below.</div>
+          </div>
+          <form onsubmit="handleUserChatSend(event)" style="display:flex; gap:7px;">
+            <input type="text" id="manager-chat-input" class="dark-input" required placeholder="Type message to Manager..." style="padding:9px 11px; font-size:13px;" />
+            <button type="submit" class="btn-header-pill" style="padding:9px 14px;">Send</button>
+          </form>
+        </div>
+
+        <!-- Direct Invites -->
+        <div class="dark-card" style="display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:12px; font-weight:800; color:#fff;">Direct Invites (Level 1)</span>
+            <span id="direct-invites-badge" class="badge-gold">0</span>
+          </div>
+          <div id="direct-invites-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: WALLET, CHICKEN SHOWCASE & LEDGER -->
+      <section id="view-wallet" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px;">
+          <div class="dark-card">
+            <div style="font-size:10px; font-weight:800; color:var(--text-secondary); text-transform:uppercase;">Available Balance</div>
+            <div id="wallet-bal-val" style="font-size:16px; font-weight:900; color:#fff; margin-top:4px;">7,500 UGX</div>
+          </div>
+          <div class="dark-card">
+            <div style="font-size:10px; font-weight:800; color:var(--text-secondary); text-transform:uppercase;">Total Withdrawn</div>
+            <div id="wallet-wdr-val" style="font-size:16px; font-weight:900; color:#34d399; margin-top:4px;">0 UGX</div>
+          </div>
+        </div>
+
+        <!-- Crispy & Roasted Chicken Showcase on Wallet Page -->
+        <div class="dark-card" style="display:flex; flex-direction:column; gap:9px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:12px; font-weight:800; color:#fff;">KFC Chicken Vault Showcase</span>
+            <span class="badge-red">27% / 24H</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div style="border-radius:12px; overflow:hidden; border:1px solid var(--border-subtle); background:#0d0f14;">
+              <img
+                src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=600&q=80"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22220%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23e4002b%22/><text x=%2250%25%22 y=%2254%25%22 fill=%22%23fff%22 font-family=%22sans-serif%22 font-size=%2220%22 font-weight=%22bold%22 text-anchor=%22middle%22>CRISPY CHICKEN</text></svg>';"
+                alt="Crispy Fried Chicken"
+                style="width:100%; height:88px; object-fit:cover; display:block;"
+              />
+              <div style="padding:7px 8px;">
+                <div style="font-size:11px; font-weight:800; color:#fff;">Crispy Fried Bucket</div>
+                <div style="font-size:10px; color:var(--text-secondary);">7-Day Golden Yield</div>
+              </div>
+            </div>
+            <div style="border-radius:12px; overflow:hidden; border:1px solid var(--border-subtle); background:#0d0f14;">
+              <img
+                src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=600&q=80"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22220%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23191c24%22/><text x=%2250%25%22 y=%2254%25%22 fill=%22%23fbbf24%22 font-family=%22sans-serif%22 font-size=%2220%22 font-weight=%22bold%22 text-anchor=%22middle%22>ROASTED CHICKEN</text></svg>';"
+                alt="Roasted Whole Chicken"
+                style="width:100%; height:88px; object-fit:cover; display:block;"
+              />
+              <div style="padding:7px 8px;">
+                <div style="font-size:11px; font-weight:800; color:#fff;">Herb-Roasted Chicken</div>
+                <div style="font-size:10px; color:var(--text-secondary);">Signature Reserve</div>
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="switchTab('invest')" class="btn-gradient-cta" style="padding:9px; font-size:12px;">
+            Invest in 12 Chicken Plans →
+          </button>
+        </div>
+
+        <div class="dark-card" style="display:flex; flex-direction:column; gap:8px;">
+          <div style="font-size:12px; font-weight:800; color:#fff;">Account Transaction Ledger</div>
+          <div id="wallet-ledger-list" style="display:flex; flex-direction:column; gap:7px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6 SLOT: INJECTED INTO DOM ONLY WHEN LOGGED IN AS 0758878297 -->
+      <div id="admin-view-slot"></div>
+    </main>
+
+    <!-- FIXED DARK BOTTOM NAVIGATION BAR (Matching Screenshot 1000108424.jpg) -->
+    <nav id="bottom-nav-bar" class="bottom-nav hidden">
+      <button type="button" id="nav-btn-invest" onclick="switchTab('invest')" class="nav-tab-btn active">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" id="nav-btn-delivery" onclick="switchTab('delivery')" class="nav-tab-btn">
+        <div class="nav-tab-pill-center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+        </div>
+        <span>Delivery</span>
+      </button>
+      <button type="button" id="nav-btn-proofs" onclick="switchTab('proofs')" class="nav-tab-btn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+        <span>Proofs</span>
+      </button>
+      <button type="button" id="nav-btn-team" onclick="switchTab('team')" class="nav-tab-btn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Invite</span>
+      </button>
+      <button type="button" id="nav-btn-wallet" onclick="switchTab('wallet')" class="nav-tab-btn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>Wallet</span>
+      </button>
+      <span id="nav-admin-btn-slot" style="display:contents;"></span>
+    </nav>
+
+    <!-- ===================================================================
+         MODAL 1: DEPOSIT GATEWAY (MTN/AIRTEL + 2-MINUTE ROTATION)
+    ==================================================================== -->
+    <div id="deposit-modal" class="modal-backdrop hidden">
+      <div class="modal-box">
+        <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:10px; border-bottom:1px solid var(--border-subtle);">
+          <strong id="dep-modal-title" style="font-size:14px; color:#fff;">Deposit Funds (Min 100,000 UGX)</strong>
+          <button type="button" onclick="closeModal('deposit-modal')" class="btn-icon-dark" style="padding:4px 8px;">✕</button>
+        </div>
+
+        <form id="deposit-step-1" onsubmit="startDepositGateway(event)" style="margin-top:12px; display:flex; flex-direction:column; gap:11px;">
+          <div style="font-size:11px; color:#fbbf24; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3); border-radius:10px; padding:8px 10px;">
+            Minimum deposit is strictly <strong id="dep-min-label">100,000 UGX</strong>.
+          </div>
+
+          <div>
+            <label class="field-label" for="dep-amount-input">DEPOSIT AMOUNT (UGX)</label>
+            <input type="number" id="dep-amount-input" class="dark-input" min="100000" step="1000" required placeholder="100000" />
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:7px;">
+              <button type="button" onclick="setDepAmount(100000)" class="btn-icon-dark" style="justify-content:center;">100k</button>
+              <button type="button" onclick="setDepAmount(150000)" class="btn-icon-dark" style="justify-content:center;">150k</button>
+              <button type="button" onclick="setDepAmount(200000)" class="btn-icon-dark" style="justify-content:center;">200k</button>
+              <button type="button" onclick="setDepAmount(500000)" class="btn-icon-dark" style="justify-content:center;">500k</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="dep-sender-phone">YOUR SENDER PHONE NUMBER</label>
+            <input type="tel" id="dep-sender-phone" class="dark-input" required placeholder="07XXXXXXXX" />
+          </div>
+
+          <div>
+            <label class="field-label">CHOOSE MOBILE MONEY NETWORK</label>
+            <input type="hidden" id="dep-network-val" value="MTN" />
+            <div class="network-grid">
+              <button type="button" id="dep-card-MTN" onclick="pickNetwork('dep', 'MTN')" class="network-card selected-mtn">
+                <span style="width:32px; height:32px; border-radius:8px; background:#ffcc00; color:#003366; font-weight:900; font-size:11px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">MTN</span>
+                <div>
+                  <div style="font-size:12px; font-weight:800;">MTN MoMo</div>
+                  <div style="font-size:9px; color:var(--text-secondary);">077 / 078 / 076</div>
+                </div>
+              </button>
+              <button type="button" id="dep-card-AIRTEL" onclick="pickNetwork('dep', 'AIRTEL')" class="network-card">
+                <span style="width:32px; height:32px; border-radius:8px; background:#e40000; color:#fff; font-weight:900; font-size:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">airtel</span>
+                <div>
+                  <div style="font-size:12px; font-weight:800;">Airtel Money</div>
+                  <div style="font-size:9px; color:var(--text-secondary);">075 / 070 / 074</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-gradient-cta">Deposit → View Payment Number</button>
+        </form>
+
+        <!-- Step 2: 2-Minute Expiring Number Rotation -->
+        <div id="deposit-step-2" class="hidden" style="margin-top:12px; display:flex; flex-direction:column; gap:11px;">
+          <div style="background:#0d0f14; border:1px solid rgba(228,0,43,0.45); border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:9px;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <span style="font-size:10px; font-weight:800; color:#fbbf24; text-transform:uppercase;">SEND MONEY TO</span>
+              <span id="gw-slot-tag" class="badge-red">Gateway 1 / 3</span>
+            </div>
+
+            <div style="background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.4); border-radius:10px; padding:8px 10px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span style="font-size:11px; font-weight:700; color:#fde68a; line-height:1.3;">
+                This number will expire in 2 minutes, please complete your payment
+              </span>
+              <span id="gw-timer-box" style="font-family:monospace; font-size:14px; font-weight:900; color:#fbbf24; background:#08090c; padding:5px 8px; border-radius:8px; flex-shrink:0;">02:00</span>
+            </div>
+
+            <div style="background:#171a23; border:1px solid #282c3a; border-radius:11px; padding:10px; display:flex; align-items:center; justify-content:space-between;">
+              <div>
+                <div id="gw-holder-name" style="font-size:12px; font-weight:800; color:#fff;">Shakira Nantongo</div>
+                <div id="gw-holder-phone" style="font-size:17px; font-family:monospace; font-weight:900; color:#fbbf24; margin-top:2px;">0758878297</div>
+              </div>
+              <button type="button" onclick="copyGwNumber()" class="btn-header-pill" style="padding:7px 12px;">Copy</button>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; font-size:12px; border-top:1px solid var(--border-subtle); padding-top:8px;">
+              <span style="color:var(--text-secondary);">Amount to Send:</span>
+              <strong id="gw-amount-val" style="color:#34d399;">100,000 UGX</strong>
+            </div>
+          </div>
+
+          <form onsubmit="submitDepositConfirmation(event)" style="display:flex; flex-direction:column; gap:10px;">
+            <div>
+              <label class="field-label" for="dep-tx-id">TRANSACTION ID / SENDER REFERENCE</label>
+              <input type="text" id="dep-tx-id" class="dark-input" required placeholder="e.g. MOMO-8492019" />
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button type="button" onclick="resetDepositModal()" class="btn-secondary-dark">← Back</button>
+              <button type="submit" class="btn-gradient-cta" style="padding:10px;">I Have Sent Money</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         MODAL 2: WITHDRAWAL (4-DIGIT PIN, RECEIVER NAME, 12% FEE, 4-STRIKE LOCK)
+    ==================================================================== -->
+    <div id="withdraw-modal" class="modal-backdrop hidden">
+      <div class="modal-box">
+        <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:10px; border-bottom:1px solid var(--border-subtle);">
+          <strong id="wdr-modal-title" style="font-size:14px; color:#fff;">Withdraw Funds (Min 10,000 UGX)</strong>
+          <button type="button" onclick="closeModal('withdraw-modal')" class="btn-icon-dark" style="padding:4px 8px;">✕</button>
+        </div>
+
+        <!-- Locked State Banner -->
+        <div id="wdr-locked-box" class="hidden" style="margin-top:12px; background:rgba(228,0,43,0.14); border:1.5px solid #e4002b; border-radius:14px; padding:14px; text-align:center;">
+          <div style="font-size:13px; font-weight:900; color:#ff5c77; text-transform:uppercase;">WITHDRAWAL LOCKED</div>
+          <p style="font-size:11px; color:#f4f5f8; margin:6px 0; line-height:1.4;">
+            Your account withdrawal is locked after <strong>4 wrong PIN attempts</strong>. Contact the Admin (0758878297) or message the Manager on the Invite tab to unlock.
+          </p>
+          <span id="wdr-locked-counter" class="badge-red">Failed Attempts: 4 / 4</span>
+        </div>
+
+        <!-- First-Time 4-Digit PIN Setup Form -->
+        <form id="wdr-pin-setup-form" class="hidden" onsubmit="handleCreateWithdrawPin(event)" style="margin-top:12px; display:flex; flex-direction:column; gap:10px;">
+          <div style="font-size:11px; color:#fbbf24; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.35); border-radius:10px; padding:8px 10px;">
+            <strong>First-Time Security Setup:</strong> Create a <strong>4-digit Withdrawal PIN</strong> before withdrawing. You will enter this PIN every time you withdraw.
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div>
+              <label class="field-label" for="new-wdr-pin">CREATE 4-DIGIT PIN</label>
+              <input type="password" id="new-wdr-pin" class="dark-input" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="1234" style="text-align:center; letter-spacing:6px; font-weight:900;" />
+            </div>
+            <div>
+              <label class="field-label" for="confirm-wdr-pin">CONFIRM 4-DIGIT PIN</label>
+              <input type="password" id="confirm-wdr-pin" class="dark-input" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="1234" style="text-align:center; letter-spacing:6px; font-weight:900;" />
+            </div>
+          </div>
+          <button type="submit" class="btn-gradient-cta">Save 4-Digit Withdrawal PIN</button>
+        </form>
+
+        <!-- Main Withdrawal Form -->
+        <form id="wdr-main-form" onsubmit="handleWithdrawSubmit(event)" style="margin-top:12px; display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; background:#0d0f14; border:1px solid var(--border-subtle); border-radius:10px; padding:8px 11px; font-size:12px;">
+            <span style="color:var(--text-secondary);">Available Balance:</span>
+            <strong id="wdr-avail-bal" style="color:#fff;">7,500 UGX</strong>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:10px; padding:0 2px;">
+            <span id="wdr-attempts-left" style="color:#fbbf24; font-weight:800;">PIN Attempts Left: 4 / 4</span>
+            <span style="color:var(--text-secondary);">4-Digit PIN Required</span>
+          </div>
+
+          <div>
+            <label class="field-label">CHOOSE PAYOUT NETWORK</label>
+            <input type="hidden" id="wdr-network-val" value="MTN" />
+            <div class="network-grid">
+              <button type="button" id="wdr-card-MTN" onclick="pickNetwork('wdr', 'MTN')" class="network-card selected-mtn">
+                <span style="width:30px; height:30px; border-radius:8px; background:#ffcc00; color:#003366; font-weight:900; font-size:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">MTN</span>
+                <div style="font-size:12px; font-weight:800;">MTN MoMo</div>
+              </button>
+              <button type="button" id="wdr-card-AIRTEL" onclick="pickNetwork('wdr', 'AIRTEL')" class="network-card">
+                <span style="width:30px; height:30px; border-radius:8px; background:#e40000; color:#fff; font-weight:900; font-size:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">airtel</span>
+                <div style="font-size:12px; font-weight:800;">Airtel Money</div>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="wdr-receiver-name">RECEIVER FULL NAME</label>
+            <input type="text" id="wdr-receiver-name" class="dark-input" required placeholder="e.g. Sarah Namukasa" />
+          </div>
+
+          <div style="display:grid; grid-template-columns:1.2fr 0.8fr; gap:8px;">
+            <div>
+              <label class="field-label" for="wdr-receiver-phone">RECEIVER PHONE</label>
+              <input type="tel" id="wdr-receiver-phone" class="dark-input" required placeholder="07XXXXXXXX" />
+            </div>
+            <div>
+              <label class="field-label" for="wdr-pin-entry">4-DIGIT PIN</label>
+              <input type="password" id="wdr-pin-entry" class="dark-input" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" style="text-align:center; letter-spacing:4px; font-weight:900;" />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="wdr-amount-input">WITHDRAW AMOUNT (UGX)</label>
+            <input type="number" id="wdr-amount-input" class="dark-input" min="10000" step="500" required placeholder="Min 10,000" oninput="recalcWithdrawSummary()" />
+          </div>
+
+          <div style="background:#0d0f14; border:1px solid var(--border-subtle); border-radius:11px; padding:9px 11px; font-size:11px; display:flex; flex-direction:column; gap:4px;">
+            <div style="display:flex; justify-content:space-between;">
+              <span style="color:var(--text-secondary);">Requested Amount:</span>
+              <strong id="wdr-sum-gross">0 UGX</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; color:#ff5c77;">
+              <span id="wdr-sum-fee-label">Withdrawal Fee (12%):</span>
+              <strong id="wdr-sum-fee">-0 UGX</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; border-top:1px solid var(--border-subtle); padding-top:4px; color:#34d399; font-size:12px;">
+              <strong>Net You Receive:</strong>
+              <strong id="wdr-sum-net">0 UGX</strong>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-gradient-cta">Verify PIN &amp; Withdraw</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         MODAL 3: OFFICIAL KFC DELIVERY RECEIPT
+    ==================================================================== -->
+    <div id="receipt-modal" class="modal-backdrop hidden">
+      <div class="modal-box" style="border:1.5px dashed #e4002b;">
+        <div style="text-align:center; border-bottom:1px dashed #2d3242; padding-bottom:10px;">
+          <span class="badge-red">KFC EXPRESS DELIVERY</span>
+          <h3 style="margin:6px 0 2px; font-size:16px; font-weight:900; color:#fff;">Official Delivery Receipt</h3>
+          <div id="rcp-modal-id" style="font-size:10px; font-family:monospace; color:var(--text-secondary);">RCP-000000</div>
+        </div>
+        <div id="rcp-modal-body" style="padding:12px 0; font-size:12px; display:flex; flex-direction:column; gap:8px;"></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; border-top:1px dashed #2d3242; padding-top:10px;">
+          <button type="button" onclick="window.print()" class="btn-secondary-dark">Print Receipt</button>
+          <button type="button" onclick="closeModal('receipt-modal')" class="btn-gradient-cta" style="padding:10px;">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         MODAL 4: KFC MAIN HEADQUARTERS & BRANCHES DIRECTORY
+    ==================================================================== -->
+    <div id="branches-modal" class="modal-backdrop hidden">
+      <div class="modal-box">
+        <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:10px; border-bottom:1px solid var(--border-subtle);">
+          <strong style="font-size:14px; color:#fff;">KFC Main HQ &amp; Branches</strong>
+          <button type="button" onclick="closeModal('branches-modal')" class="btn-icon-dark" style="padding:4px 8px;">✕</button>
+        </div>
+
+        <div style="margin-top:11px; background:#0d0f14; border:1px solid rgba(245,158,11,0.4); border-radius:13px; padding:11px;">
+          <span class="badge-gold">MAIN HEADQUARTERS</span>
+          <div id="hq-title" style="font-size:13px; font-weight:800; color:#fff; margin-top:6px;">KFC Uganda Corporate HQ — Kololo</div>
+          <div id="hq-addr" style="font-size:11px; color:var(--text-secondary); margin-top:2px;">Plot 12 Wampewo Avenue, Kololo, Kampala</div>
+          <div id="hq-hours" style="font-size:10px; color:#34d399; font-weight:700; margin-top:4px;">Open Daily • 08:00 AM - 11:00 PM</div>
+        </div>
+
+        <div style="margin-top:11px; font-size:10px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">Authorized Regional Branches</div>
+        <div id="branches-directory-list" style="margin-top:7px; display:flex; flex-direction:column; gap:7px; max-height:240px; overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const ADMIN_PHONE = '0758878297';
+      const ADMIN_PASS = 'Prince700';
+
+      const KEYS = {
+        USERS: 'kfc_dark_v4_users',
+        SESSION: 'kfc_dark_v4_session',
+        SETTINGS: 'kfc_dark_v4_settings',
+        PRODUCTS: 'kfc_dark_v4_products',
+        DEPOSITS: 'kfc_dark_v4_deposits',
+        WITHDRAWALS: 'kfc_dark_v4_withdrawals',
+        PROOFS: 'kfc_dark_v4_proofs',
+        CHATS: 'kfc_dark_v4_chats',
+        BRANCHES: 'kfc_dark_v4_branches'
+      };
+
+      const GATEWAY_SLOTS = [
+        { phone: '0758878297', holder: 'Shakira Nantongo' },
+        { phone: '0757837051', holder: 'Mary Namara' },
+        { phone: '0731199883', holder: 'KFC Merchant Line' }
+      ];
+
+      const SIX_DAYS_MS = 6 * 24 * 60 * 60 * 1000;
+      const DAY_MS = 24 * 60 * 60 * 1000;
+
+      const DEFAULT_SETTINGS = {
+        welcomeBonus: 7500,
+        inviteBonus: 100,
+        minDeposit: 100000,
+        minWithdraw: 10000,
+        withdrawFee: 12,
+        dailyRate: 27,
+        cycleDays: 7,
+        proofReward: 200,
+        freeDeliveryActive: true,
+        freeDeliveryEndsAt: Date.now() + SIX_DAYS_MS,
+        transportFee: 40000,
+        lv1: 10,
+        lv2: 5,
+        lv3: 1,
+        hqName: 'KFC Uganda Corporate HQ — Kololo',
+        hqAddress: 'Plot 12 Wampewo Avenue, Kololo, Kampala',
+        hqHours: 'Open Daily • 08:00 AM - 11:00 PM'
+      };
+
+      const DEFAULT_BRANCHES = [
+        { name: 'KFC Acacia Mall Flagship', addr: 'Kololo / Kisementi, Kampala • 08:30 AM - 11:00 PM' },
+        { name: 'KFC Garden City Express', addr: 'Yusuf Lule Road, Kampala • 09:00 AM - 10:30 PM' },
+        { name: 'KFC Mukono Town Hub', addr: 'Jinja Highway, Mukono • 09:00 AM - 10:00 PM' },
+        { name: 'KFC Entebbe Victoria Mall', addr: 'Kampala-Entebbe Highway • 08:30 AM - 10:30 PM' },
+        { name: 'KFC Jinja Main Street Hub', addr: 'Plot 42 Main Street, Jinja • 09:00 AM - 10:00 PM' },
+        { name: 'KFC Mbarara High Street Plaza', addr: 'Plot 14 High Street, Mbarara • 08:30 AM - 10:30 PM' },
+        { name: 'KFC Gulu Avenue Express', addr: 'Gulu Main Avenue, Northern Hub • 09:00 AM - 10:00 PM' }
+      ];
+
+      const DEFAULT_PRODUCTS = [
+        { id: 'p-100k', name: 'KFC Golden Fries Batch', badge: 'Starter 100k', price: 100000, image: 'https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=800&q=80', desc: 'Crispy golden salted fries allocation paying 27% every 24h for 7 days.' },
+        { id: 'p-150k', name: 'Zinger Burger Deluxe Box', badge: 'Popular 150k', price: 150000, image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80', desc: '100% spicy chicken breast fillet Zinger box kitchen batch.' },
+        { id: 'p-180k', name: 'Hot Wings 12-Pc Bucket', badge: 'Hot 180k', price: 180000, image: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=800&q=80', desc: 'Marinated fiery chicken wings 12-piece batch.' },
+        { id: 'p-200k', name: '8-Pc Original Recipe Bucket', badge: 'Value 200k', price: 200000, image: 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80', desc: 'Colonel Sanders 11-herbs & spices signature bucket.' },
+        { id: 'p-300k', name: "Colonel's Mega Family Feast", badge: 'Mega 300k', price: 300000, image: 'https://images.unsplash.com/photo-1513639776629-7b61b0ac49cb?auto=format&fit=crop&w=800&q=80', desc: 'Family chicken bucket, Zinger burgers, fries & coleslaw.' },
+        { id: 'p-400k', name: 'Crispy Drumstick Vault', badge: 'Prime 400k', price: 400000, image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80', desc: 'Golden crispy drumstick batch for metro outlets.' },
+        { id: 'p-500k', name: 'VIP Kitchen Supply Contract', badge: 'VIP 500k', price: 500000, image: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80', desc: 'Commercial poultry & seasoning supply batch.' },
+        { id: 'p-750k', name: 'Whole Roasted Chicken Reserve', badge: 'Reserve 750k', price: 750000, image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=800&q=80', desc: 'Herb-roasted whole chicken reserve allocation.' },
+        { id: 'p-1000k', name: 'Regional Franchise Share', badge: 'Exec 1,000k', price: 1000000, image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80', desc: 'High-volume regional outlet turnover share.' },
+        { id: 'p-1500k', name: 'Express Rider Fleet Supply', badge: 'Fleet 1,500k', price: 1500000, image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80', desc: 'Dedicated express delivery kitchen inventory.' },
+        { id: 'p-2500k', name: 'Flagship Dining Hall Batch', badge: 'Flagship 2.5M', price: 2500000, image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80', desc: 'Full flagship dining hall & drive-thru poultry tier.' },
+        { id: 'p-5000k', name: 'National Poultry Cold-Chain', badge: 'Vault 5,000k', price: 5000000, image: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=80', desc: 'Top-tier national cold-chain poultry distribution share.' }
+      ];
+
+      const DELIVERY_MEALS = [
+        { id: 'm-bucket', name: '8-Piece Streetwise Bucket Meal', price: 68000, image: 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=600&q=80', desc: '8 Pcs Original Chicken + 2 Large Fries + 1.5L Soda' },
+        { id: 'm-zinger', name: 'Double Zinger Box Meal', price: 38000, image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80', desc: 'Zinger Burger + 1 Pc Chicken + Fries + Coleslaw + Drink' },
+        { id: 'm-wings', name: '15-Piece Hot & Crispy Wings', price: 45000, image: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=600&q=80', desc: '15 Spicy Marinated Wings + 2 Garlic Sauces + Fries' },
+        { id: 'm-roast', name: 'Whole Herb-Roasted Chicken Feast', price: 82000, image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=600&q=80', desc: 'Whole Golden Roasted Chicken + Gravy + 4 Warm Buns' }
+      ];
+
+      let activeTab = 'invest';
+      let activeAdminTab = 'approvals';
+      let cart = {};
+      let depositDraft = null;
+      let gwStartMs = null;
+      let gwInterval = null;
+      let proofDataUrl = '';
+      let adminProductImgData = '';
+      let isRegBusy = false;
+
+      // Storage Helpers
+      function readJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const val = JSON.parse(raw);
+          return val !== null && typeof val === 'object' ? val : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function writeJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
+
+      function getSettings() {
+        const s = Object.assign({}, DEFAULT_SETTINGS, readJSON(KEYS.SETTINGS, {}));
+        if (!s.freeDeliveryEndsAt || Number(s.freeDeliveryEndsAt) <= Date.now()) {
+          s.freeDeliveryEndsAt = Date.now() + SIX_DAYS_MS;
+        }
+        return s;
+      }
+
+      function getProducts() {
+        const list = readJSON(KEYS.PRODUCTS, null);
+        return Array.isArray(list) && list.length ? list : DEFAULT_PRODUCTS;
+      }
+
+      function getBranches() {
+        const list = readJSON(KEYS.BRANCHES, null);
+        return Array.isArray(list) && list.length ? list : DEFAULT_BRANCHES;
+      }
+
+      function getUsers() {
+        return readJSON(KEYS.USERS, {});
+      }
+
+      function saveUsers(u) {
+        writeJSON(KEYS.USERS, u);
+      }
+
+      function isAdminUser(u) {
+        return Boolean(u && String(u.phone || '').trim() === ADMIN_PHONE);
+      }
+
+      function getCurrentUser() {
+        const phone = localStorage.getItem(KEYS.SESSION);
+        if (!phone) return null;
+        const users = getUsers();
+        return users[phone] || null;
+      }
+
+      function saveCurrentUser(u) {
+        const users = getUsers();
+        users[u.phone] = u;
+        saveUsers(users);
+      }
+
+      function fmt(n) {
+        return Number(n || 0).toLocaleString('en-US');
+      }
+
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function fmtHMS(ms) {
+        const sec = Math.max(0, Math.floor(ms / 1000));
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const s = sec % 60;
+        return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function fmt6Days(ms) {
+        const sec = Math.max(0, Math.floor(ms / 1000));
+        const d = Math.floor(sec / 86400);
+        const h = Math.floor((sec % 86400) / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const s = sec % 60;
+        return String(d).padStart(2, '0') + 'd ' + String(h).padStart(2, '0') + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's';
+      }
+
+      window.showToast = function (msg, type) {
+        const stack = document.getElementById('toast-stack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = 'toast-item' + (type === 'error' ? ' error' : '');
+        el.textContent = msg;
+        stack.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(function () { el.remove(); }, 260);
+        }, 3000);
+      };
+
+      window.closeModal = function (id) {
+        if (id === 'deposit-modal' && gwInterval) {
+          clearInterval(gwInterval);
+          gwInterval = null;
+        }
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      };
+
+      // =====================================================================
+      // AUTHENTICATION & 4-SECOND REGISTRATION
+      // =====================================================================
+      window.setAuthMode = function (mode) {
+        const isLogin = mode === 'login';
+        document.getElementById('btn-mode-login').classList.toggle('active', isLogin);
+        document.getElementById('btn-mode-register').classList.toggle('active', !isLogin);
+        document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+        document.getElementById('register-form').classList.toggle('hidden', isLogin);
+        document.getElementById('auth-card-heading').textContent = isLogin ? 'Partner Portal' : 'Create Partner Account';
+      };
+
+      window.handleHeaderAction = function () {
+        const u = getCurrentUser();
+        if (!u) {
+          setAuthMode('login');
+          document.getElementById('login-phone').focus();
+          return;
+        }
+        if (confirmLogout()) {
+          localStorage.removeItem(KEYS.SESSION);
+          activeTab = 'invest';
+          renderAll();
+          showToast('Signed out.');
+        }
+      };
+
+      function confirmLogout() {
+        // Direct instant logout without browser confirm()
+        return true;
+      }
+
+      window.handleLoginSubmit = function (e) {
+        e.preventDefault();
+        const phone = document.getElementById('login-phone').value.trim();
+        const pass = document.getElementById('login-password').value;
+        const users = getUsers();
+        const s = getSettings();
+
+        if (phone === ADMIN_PHONE && pass === ADMIN_PASS) {
+          if (!users[ADMIN_PHONE]) {
+            users[ADMIN_PHONE] = {
+              name: 'Shakira Nantongo (Admin)',
+              phone: ADMIN_PHONE,
+              password: ADMIN_PASS,
+              balance: s.welcomeBonus,
+              totalWithdrawn: 0,
+              teamBonus: 0,
+              withdrawPin: null,
+              wrongPinAttempts: 0,
+              withdrawLocked: false,
+              refCode: 'KFCADMIN',
+              invitedBy: null,
+              invites: [],
+              investments: [],
+              withdrawals: [],
+              receipts: [],
+              ledger: [{ id: 'TXN-ADM', type: 'Welcome Bonus', amount: s.welcomeBonus, pos: true, date: new Date().toLocaleString(), note: 'Admin initialized' }]
+            };
+            saveUsers(users);
+          }
+          localStorage.setItem(KEYS.SESSION, ADMIN_PHONE);
+          activeTab = 'admin';
+          showToast('Admin Panel unlocked (0758878297)!');
+          renderAll();
+          return;
+        }
+
+        const u = users[phone];
+        if (!u || u.password !== pass) {
+          showToast('Invalid phone number or password.', 'error');
+          return;
+        }
+
+        localStorage.setItem(KEYS.SESSION, phone);
+        activeTab = 'invest';
+        showToast('Welcome back, ' + u.name + '!');
+        renderAll();
+      };
+
+      window.handleRegisterSubmit = function (e) {
+        e.preventDefault();
+        if (isRegBusy) return;
+        const name = document.getElementById('reg-name').value.trim();
+        const phone = document.getElementById('reg-phone').value.trim();
+        const pass = document.getElementById('reg-password').value;
+        const refInput = document.getElementById('reg-ref').value.trim().toUpperCase();
+
+        if (phone.length < 9) {
+          showToast('Enter a valid phone number.', 'error');
+          return;
+        }
+        const users = getUsers();
+        if (users[phone]) {
+          showToast('Phone number already registered. Please sign in.', 'error');
+          return;
+        }
+
+        isRegBusy = true;
+        const overlay = document.getElementById('reg-processing-overlay');
+        const bar = document.getElementById('reg-progress-bar');
+        const cd = document.getElementById('reg-countdown-text');
+        overlay.classList.remove('hidden');
+        bar.style.width = '0%';
+
+        const start = Date.now();
+        const duration = 4000;
+        const timer = setInterval(function () {
+          const elapsed = Date.now() - start;
+          const pct = Math.min(100, Math.round((elapsed / duration) * 100));
+          const left = Math.max(0, Math.ceil((duration - elapsed) / 1000));
+          bar.style.width = pct + '%';
+          cd.textContent = left + 's remaining...';
+
+          if (elapsed >= duration) {
+            clearInterval(timer);
+            completeRegistration(name, phone, pass, refInput);
+            overlay.classList.add('hidden');
+            isRegBusy = false;
+          }
+        }, 100);
+      };
+
+      function completeRegistration(name, phone, pass, refInput) {
+        const s = getSettings();
+        const users = getUsers();
+        if (users[phone]) return;
+
+        let inviterPhone = null;
+        if (refInput) {
+          Object.keys(users).forEach(function (k) {
+            if (users[k].refCode === refInput && k !== phone) inviterPhone = k;
+          });
+        }
+
+        const nowStr = new Date().toLocaleString();
+        const myCode = 'KFC' + Math.floor(1000 + Math.random() * 9000);
+        users[phone] = {
+          name: name,
+          phone: phone,
+          password: pass,
+          balance: s.welcomeBonus,
+          totalWithdrawn: 0,
+          teamBonus: 0,
+          withdrawPin: null,
+          wrongPinAttempts: 0,
+          withdrawLocked: false,
+          refCode: myCode,
+          invitedBy: inviterPhone,
+          invites: [],
+          investments: [],
+          withdrawals: [],
+          receipts: [],
+          ledger: [{ id: 'TXN-WEL', type: 'Welcome Bonus', amount: s.welcomeBonus, pos: true, date: nowStr, note: 'Instant registration reward' }]
+        };
+
+        if (inviterPhone && users[inviterPhone]) {
+          const invReward = Number(s.inviteBonus) || 100;
+          users[inviterPhone].invites = users[inviterPhone].invites || [];
+          users[inviterPhone].invites.push({ name: name, phone: phone, reward: invReward });
+          users[inviterPhone].balance = (users[inviterPhone].balance || 0) + invReward;
+          users[inviterPhone].teamBonus = (users[inviterPhone].teamBonus || 0) + invReward;
+          users[inviterPhone].ledger.unshift({
+            id: 'INV-' + Math.floor(100000 + Math.random() * 900000),
+            type: 'Invite Signup Bonus',
+            amount: invReward,
+            pos: true,
+            date: nowStr,
+            note: 'Invited ' + name + ' (' + phone + ')'
+          });
+        }
+
+        saveUsers(users);
+        localStorage.setItem(KEYS.SESSION, phone);
+        activeTab = 'invest';
+        showToast('Account created! +' + fmt(s.welcomeBonus) + ' UGX Welcome Bonus credited.');
+        renderAll();
+      }
+
+      // =====================================================================
+      // STRICT ADMIN DOM ISOLATION (ONLY 0758878297)
+      // =====================================================================
+      function syncAdminInjection(user) {
+        const navSlot = document.getElementById('nav-admin-btn-slot');
+        const viewSlot = document.getElementById('admin-view-slot');
+
+        if (!isAdminUser(user)) {
+          navSlot.innerHTML = '';
+          viewSlot.innerHTML = '';
+          if (activeTab === 'admin') activeTab = 'invest';
+          return;
+        }
+
+        navSlot.innerHTML =
+          '<button type="button" id="nav-btn-admin" onclick="switchTab(\'admin\')" class="nav-tab-btn">' +
+          '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' +
+          '<span>Admin</span>' +
+          '</button>';
+
+        if (!document.getElementById('view-admin')) {
+          viewSlot.innerHTML =
+            '<section id="view-admin" class="hidden" style="display:flex; flex-direction:column; gap:12px;">' +
+              '<div class="dark-card-glow" style="display:flex; align-items:center; justify-content:space-between;">' +
+                '<div>' +
+                  '<span class="badge-gold">ADMIN 0758878297</span>' +
+                  '<h2 style="margin:6px 0 0; font-size:17px; font-weight:900; color:#fff;">KFC Master Admin Panel</h2>' +
+                '</div>' +
+                '<span class="badge-red">LIVE</span>' +
+              '</div>' +
+
+              '<div style="display:grid; grid-template-columns:repeat(4,1fr); gap:5px; background:#0d0f14; border:1px solid var(--border-subtle); border-radius:12px; padding:4px;">' +
+                '<button type="button" id="adm-tab-approvals" onclick="switchAdminSub(\'approvals\')" class="auth-toggle-btn active" style="font-size:10px; padding:8px 2px;">Approvals</button>' +
+                '<button type="button" id="adm-tab-plans" onclick="switchAdminSub(\'plans\')" class="auth-toggle-btn" style="font-size:10px; padding:8px 2px;">Plans/Rates</button>' +
+                '<button type="button" id="adm-tab-users" onclick="switchAdminSub(\'users\')" class="auth-toggle-btn" style="font-size:10px; padding:8px 2px;">Users/Locks</button>' +
+                '<button type="button" id="adm-tab-inbox" onclick="switchAdminSub(\'inbox\')" class="auth-toggle-btn" style="font-size:10px; padding:8px 2px;">Inbox</button>' +
+              '</div>' +
+
+              '<div id="adm-sub-approvals" style="display:flex; flex-direction:column; gap:11px;">' +
+                '<div class="dark-card" style="display:flex; flex-direction:column; gap:8px;">' +
+                  '<strong style="font-size:12px; color:#fff;">Pending Deposits (Auto LV1/LV2/LV3 Commission)</strong>' +
+                  '<div id="adm-deposits-list" style="display:flex; flex-direction:column; gap:8px;"></div>' +
+                '</div>' +
+                '<div class="dark-card" style="display:flex; flex-direction:column; gap:8px;">' +
+                  '<strong style="font-size:12px; color:#fff;">Withdrawal Requests</strong>' +
+                  '<div id="adm-withdrawals-list" style="display:flex; flex-direction:column; gap:8px;"></div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div id="adm-sub-plans" class="hidden" style="display:flex; flex-direction:column; gap:11px;">' +
+                '<div class="dark-card" style="display:flex; flex-direction:column; gap:9px;">' +
+                  '<div style="display:flex; align-items:center; justify-content:space-between;">' +
+                    '<strong style="font-size:12px; color:#fff;">6-Day Free Delivery Offer</strong>' +
+                    '<div style="display:flex; gap:6px;">' +
+                      '<button type="button" onclick="adminReset6Days()" class="btn-icon-dark" style="font-size:10px;">Reset 6d</button>' +
+                      '<button type="button" id="adm-del-toggle-btn" onclick="adminToggleDelivery()" class="btn-header-pill" style="font-size:10px; padding:5px 10px;">ON</button>' +
+                    '</div>' +
+                  '</div>' +
+                  '<form onsubmit="adminSaveSettings(event)" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
+                    '<div><label class="field-label">WELCOME BONUS</label><input type="number" id="set-welcome" class="dark-input" /></div>' +
+                    '<div><label class="field-label">INVITE BONUS</label><input type="number" id="set-invite" class="dark-input" /></div>' +
+                    '<div><label class="field-label">MIN DEPOSIT</label><input type="number" id="set-mindep" class="dark-input" /></div>' +
+                    '<div><label class="field-label">MIN WITHDRAW</label><input type="number" id="set-minwdr" class="dark-input" /></div>' +
+                    '<div><label class="field-label">DAILY YIELD %</label><input type="number" id="set-rate" class="dark-input" /></div>' +
+                    '<div><label class="field-label">WITHDRAW FEE %</label><input type="number" id="set-wdrfee" class="dark-input" /></div>' +
+                    '<div><label class="field-label">CYCLE DAYS</label><input type="number" id="set-days" class="dark-input" /></div>' +
+                    '<div><label class="field-label">PROOF REWARD</label><input type="number" id="set-proof" class="dark-input" /></div>' +
+                    '<div><label class="field-label">LV1 %</label><input type="number" id="set-lv1" class="dark-input" /></div>' +
+                    '<div><label class="field-label">LV2 % / LV3 %</label><div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;"><input type="number" id="set-lv2" class="dark-input" /><input type="number" id="set-lv3" class="dark-input" /></div></div>' +
+                    '<button type="submit" class="btn-gradient-cta" style="grid-column:span 2; padding:10px;">Save Platform Rules</button>' +
+                  '</form>' +
+                '</div>' +
+
+                '<div class="dark-card" style="display:flex; flex-direction:column; gap:9px;">' +
+                  '<div style="display:flex; align-items:center; justify-content:space-between;">' +
+                    '<strong id="adm-prod-heading" style="font-size:12px; color:#fff;">Add / Edit KFC Product</strong>' +
+                    '<button type="button" onclick="adminResetProdForm()" class="btn-icon-dark" style="font-size:10px;">+ New</button>' +
+                  '</div>' +
+                  '<form onsubmit="adminSaveProduct(event)" style="display:flex; flex-direction:column; gap:8px;">' +
+                    '<input type="hidden" id="adm-prod-id" />' +
+                    '<input type="text" id="adm-prod-name" class="dark-input" required placeholder="Product Name" />' +
+                    '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
+                      '<input type="number" id="adm-prod-price" class="dark-input" required min="1000" placeholder="Price (UGX)" />' +
+                      '<input type="text" id="adm-prod-badge" class="dark-input" required placeholder="Badge (e.g. VIP 500k)" />' +
+                    '</div>' +
+                    '<div>' +
+                      '<label class="field-label">CHOOSE PRODUCT IMAGE FROM FILES</label>' +
+                      '<input type="file" id="adm-prod-file" accept="image/*" onchange="adminPickProdFile(event)" class="dark-input" style="padding:7px; font-size:11px;" />' +
+                    '</div>' +
+                    '<input type="text" id="adm-prod-desc" class="dark-input" required placeholder="Short product description" />' +
+                    '<button type="submit" class="btn-gradient-cta" style="padding:10px;">Save Product</button>' +
+                  '</form>' +
+                  '<div id="adm-products-list" style="display:flex; flex-direction:column; gap:7px; border-top:1px solid var(--border-subtle); padding-top:8px;"></div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div id="adm-sub-users" class="hidden" style="display:flex; flex-direction:column; gap:11px;">' +
+                '<div class="dark-card" style="display:flex; flex-direction:column; gap:8px;">' +
+                  '<strong style="font-size:12px; color:#ff5c77;">Locked Accounts (4 Wrong PIN Attempts)</strong>' +
+                  '<div id="adm-locked-list" style="display:flex; flex-direction:column; gap:7px;"></div>' +
+                '</div>' +
+                '<div class="dark-card" style="display:flex; flex-direction:column; gap:8px;">' +
+                  '<strong style="font-size:12px; color:#fff;">All Registered Partners</strong>' +
+                  '<div id="adm-users-list" style="display:flex; flex-direction:column; gap:7px;"></div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div id="adm-sub-inbox" class="hidden" style="display:flex; flex-direction:column; gap:11px;">' +
+                '<div class="dark-card" style="display:flex; flex-direction:column; gap:8px;">' +
+                  '<strong style="font-size:12px; color:#fff;">Manager Inbox — Private Replies</strong>' +
+                  '<div id="adm-inbox-list" style="display:flex; flex-direction:column; gap:9px;"></div>' +
+                '</div>' +
+              '</div>' +
+            '</section>';
+        }
+      }
+
+      window.switchTab = function (tab) {
+        const u = getCurrentUser();
+        if (tab === 'admin' && !isAdminUser(u)) tab = 'invest';
+        activeTab = tab;
+
+        ['invest', 'delivery', 'proofs', 'team', 'wallet'].forEach(function (t) {
+          const sec = document.getElementById('view-' + t);
+          if (sec) sec.classList.toggle('hidden', t !== tab);
+          const btn = document.getElementById('nav-btn-' + t);
+          if (btn) btn.classList.toggle('active', t === tab);
+        });
+
+        const admSec = document.getElementById('view-admin');
+        const admBtn = document.getElementById('nav-btn-admin');
+        if (admSec) admSec.classList.toggle('hidden', tab !== 'admin');
+        if (admBtn) admBtn.classList.toggle('active', tab === 'admin');
+
+        if (tab === 'delivery') renderDelivery();
+        if (tab === 'proofs') renderProofs();
+        if (tab === 'team') renderTeam();
+        if (tab === 'wallet') renderWallet();
+        if (tab === 'admin' && isAdminUser(u)) renderAdmin();
+      };
+
+      window.switchAdminSub = function (sub) {
+        activeAdminTab = sub;
+        ['approvals', 'plans', 'users', 'inbox'].forEach(function (k) {
+          const p = document.getElementById('adm-sub-' + k);
+          const b = document.getElementById('adm-tab-' + k);
+          if (p) p.classList.toggle('hidden', k !== sub);
+          if (b) b.classList.toggle('active', k === sub);
+        });
+      };
+
+      // =====================================================================
+      // RENDER INVEST & 12 KFC PRODUCTS
+      // =====================================================================
+      function renderInvest(user, s) {
+        document.getElementById('dash-balance').textContent = fmt(user.balance);
+        document.getElementById('dash-rate-badge').textContent = s.dailyRate + '% DAILY YIELD';
+        document.getElementById('dash-cycle-text').textContent = s.cycleDays + '-Day Cycle (' + (s.dailyRate * s.cycleDays) + '% Total)';
+
+        const activeInvs = (user.investments || []).filter(function (i) { return i.daysClaimed < i.cycleDays; });
+        const est24 = activeInvs.reduce(function (acc, i) { return acc + i.dailyPayout; }, 0);
+        document.getElementById('stat-active-plans').textContent = activeInvs.length;
+        document.getElementById('stat-24h-income').textContent = '+' + fmt(est24);
+        document.getElementById('stat-team-bonus').textContent = '+' + fmt(user.teamBonus || 0);
+
+        const actCard = document.getElementById('active-investments-card');
+        const actList = document.getElementById('active-investments-list');
+        document.getElementById('active-plans-pill').textContent = activeInvs.length;
+
+        if (activeInvs.length > 0) {
+          actCard.classList.remove('hidden');
+          const now = Date.now();
+          actList.innerHTML = activeInvs.map(function (inv) {
+            const nextAt = (inv.lastClaimAt || inv.createdAt) + DAY_MS;
+            const rem = Math.max(0, nextAt - now);
+            const ready = rem <= 0;
+            return (
+              '<div style="background:#0d0f14; border:1px solid var(--border-subtle); border-radius:12px; padding:10px; display:flex; align-items:center; justify-content:space-between; gap:8px;">' +
+                '<div style="min-width:0;">' +
+                  '<div style="font-size:12px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + esc(inv.productName) + '</div>' +
+                  '<div style="font-size:10px; color:var(--text-secondary); margin-top:2px;">Day ' + inv.daysClaimed + '/' + inv.cycleDays + ' • +' + fmt(inv.dailyPayout) + ' UGX</div>' +
+                  '<div style="font-size:10px; font-family:monospace; margin-top:3px; color:' + (ready ? '#34d399' : '#fbbf24') + ';">' +
+                    (ready ? '24h Complete — Ready to Collect!' : 'Next payout: ' + fmtHMS(rem)) +
+                  '</div>' +
+                '</div>' +
+                '<button type="button" onclick="collectDailyPayout(\'' + inv.id + '\')" class="' + (ready ? 'btn-header-pill' : 'btn-icon-dark') + '" style="padding:8px 11px; font-size:11px;">' +
+                  (ready ? 'Collect' : fmtHMS(rem)) +
+                '</button>' +
+              '</div>'
+            );
+          }).join('');
+        } else {
+          actCard.classList.add('hidden');
+        }
+
+        const prods = getProducts();
+        document.getElementById('products-grid').innerHTML = prods.map(function (p) {
+          const daily = Math.round(p.price * (s.dailyRate / 100));
+          const total7 = daily * s.cycleDays;
+          const fallbackSvg = 'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22280%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23191c24%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%23e4002b%22 font-family=%22sans-serif%22 font-size=%2224%22 font-weight=%22bold%22 text-anchor=%22middle%22>' + encodeURIComponent(p.name) + '</text></svg>';
+          return (
+            '<div class="dark-card" style="padding:0; overflow:hidden;">' +
+              '<div style="position:relative; height:132px; background:#0d0f14;">' +
+                '<img src="' + esc(p.image) + '" onerror="this.onerror=null;this.src=\'' + fallbackSvg + '\';" alt="' + esc(p.name) + '" style="width:100%; height:100%; object-fit:cover; display:block;" />' +
+                '<span class="badge-red" style="position:absolute; top:9px; left:9px; background:rgba(12,13,18,0.88);">' + esc(p.badge) + '</span>' +
+                '<span class="badge-gold" style="position:absolute; top:9px; right:9px; background:rgba(12,13,18,0.88);">' + s.cycleDays + ' Days</span>' +
+              '</div>' +
+              '<div style="padding:12px;">' +
+                '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
+                  '<div>' +
+                    '<div style="font-size:14px; font-weight:800; color:#fff;">' + esc(p.name) + '</div>' +
+                    '<div style="font-size:11px; color:var(--text-secondary); margin-top:2px;">' + esc(p.desc) + '</div>' +
+                  '</div>' +
+                  '<div style="text-align:right; flex-shrink:0;">' +
+                    '<div style="font-size:9px; color:var(--text-secondary);">PRICE</div>' +
+                    '<div style="font-size:14px; font-weight:900; color:#ff5c77;">' + fmt(p.price) + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; background:#0d0f14; border:1px solid var(--border-subtle); border-radius:11px; padding:8px; margin:10px 0; text-align:center;">' +
+                  '<div><div style="font-size:9px; color:var(--text-secondary);">24H INCOME (' + s.dailyRate + '%)</div><div style="font-size:12px; font-weight:800; color:#34d399;">+' + fmt(daily) + '</div></div>' +
+                  '<div><div style="font-size:9px; color:var(--text-secondary);">7-DAY TOTAL</div><div style="font-size:12px; font-weight:800; color:#fff;">+' + fmt(total7) + '</div></div>' +
+                '</div>' +
+                '<button type="button" onclick="investProduct(\'' + p.id + '\')" class="btn-gradient-cta" style="padding:10px; font-size:12px;">Invest ' + fmt(p.price) + ' UGX</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      window.investProduct = function (prodId) {
+        const u = getCurrentUser();
+        const s = getSettings();
+        const p = getProducts().find(function (x) { return x.id === prodId; });
+        if (!u || !p) return;
+
+        if (u.balance < p.price) {
+          showToast('Insufficient balance. Min deposit is ' + fmt(s.minDeposit) + ' UGX.', 'error');
+          openDepositModal();
+          return;
+        }
+
+        const now = Date.now();
+        const daily = Math.round(p.price * (s.dailyRate / 100));
+        const ordId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+        u.balance -= p.price;
+        u.investments = u.investments || [];
+        u.investments.unshift({
+          id: ordId,
+          productName: p.name,
+          amount: p.price,
+          dailyPayout: daily,
+          cycleDays: s.cycleDays,
+          daysClaimed: 0,
+          createdAt: now,
+          lastClaimAt: now
+        });
+        u.ledger.unshift({ id: ordId, type: '7-Day Asset Investment', amount: p.price, pos: false, date: new Date(now).toLocaleString(), note: p.name });
+        saveCurrentUser(u);
+        showToast('Activated ' + p.name + '! First payout unlocks in 24:00:00.');
+        renderAll();
+      };
+
+      window.collectDailyPayout = function (ordId) {
+        const u = getCurrentUser();
+        if (!u) return;
+        const inv = (u.investments || []).find(function (x) { return x.id === ordId; });
+        if (!inv) return;
+
+        const now = Date.now();
+        const rem = ((inv.lastClaimAt || inv.createdAt) + DAY_MS) - now;
+        if (rem > 0) {
+          showToast('24 hours not complete yet! Remaining: ' + fmtHMS(rem), 'error');
+          return;
+        }
+
+        inv.daysClaimed += 1;
+        inv.lastClaimAt = now;
+        u.balance += inv.dailyPayout;
+        u.ledger.unshift({
+          id: 'PAY-' + Math.floor(100000 + Math.random() * 900000),
+          type: '24h Yield (Day ' + inv.daysClaimed + '/' + inv.cycleDays + ')',
+          amount: inv.dailyPayout,
+          pos: true,
+          date: new Date(now).toLocaleString(),
+          note: inv.productName
+        });
+        saveCurrentUser(u);
+        showToast('Collected +' + fmt(inv.dailyPayout) + ' UGX!');
+        renderAll();
+      };
+
+      // =====================================================================
+      // DEPOSIT MODAL & 2-MINUTE ROTATING PAYMENT GATEWAY
+      // =====================================================================
+      window.openDepositModal = function () {
+        const u = getCurrentUser();
+        const s = getSettings();
+        if (!u) return;
+        resetDepositModal();
+        document.getElementById('dep-modal-title').textContent = 'Deposit Funds (Min ' + fmt(s.minDeposit) + ' UGX)';
+        document.getElementById('dep-min-label').textContent = fmt(s.minDeposit) + ' UGX';
+        document.getElementById('dep-amount-input').min = s.minDeposit;
+        document.getElementById('dep-sender-phone').value = u.phone || '';
+        pickNetwork('dep', 'MTN');
+        document.getElementById('deposit-modal').classList.remove('hidden');
+      };
+
+      window.setDepAmount = function (amt) {
+        document.getElementById('dep-amount-input').value = amt;
+      };
+
+      window.pickNetwork = function (prefix, net) {
+        const isMtn = net === 'MTN';
+        document.getElementById(prefix + '-network-val').value = isMtn ? 'MTN' : 'AIRTEL';
+        const cMtn = document.getElementById(prefix + '-card-MTN');
+        const cAir = document.getElementById(prefix + '-card-AIRTEL');
+        cMtn.className = 'network-card' + (isMtn ? ' selected-mtn' : '');
+        cAir.className = 'network-card' + (!isMtn ? ' selected-airtel' : '');
+      };
+
+      window.resetDepositModal = function () {
+        if (gwInterval) {
+          clearInterval(gwInterval);
+          gwInterval = null;
+        }
+        depositDraft = null;
+        gwStartMs = null;
+        document.getElementById('deposit-step-1').classList.remove('hidden');
+        document.getElementById('deposit-step-2').classList.add('hidden');
+        document.getElementById('dep-tx-id').value = '';
+      };
+
+      window.startDepositGateway = function (e) {
+        e.preventDefault();
+        const s = getSettings();
+        const amount = Number(document.getElementById('dep-amount-input').value);
+        const sender = document.getElementById('dep-sender-phone').value.trim();
+        const network = document.getElementById('dep-network-val').value || 'MTN';
+
+        if (isNaN(amount) || amount < s.minDeposit) {
+          showToast('Minimum deposit is strictly ' + fmt(s.minDeposit) + ' UGX!', 'error');
+          return;
+        }
+        if (sender.length < 9) {
+          showToast('Enter a valid sender phone number.', 'error');
+          return;
+        }
+
+        depositDraft = { amount: amount, sender: sender, network: network, receiverPhone: GATEWAY_SLOTS[0].phone, receiverName: GATEWAY_SLOTS[0].holder };
+        gwStartMs = Date.now();
+        document.getElementById('deposit-step-1').classList.add('hidden');
+        document.getElementById('deposit-step-2').classList.remove('hidden');
+        tickGatewayRotation();
+        gwInterval = setInterval(tickGatewayRotation, 500);
+      };
+
+      function tickGatewayRotation() {
+        if (!depositDraft || !gwStartMs) return;
+        const elapsed = Date.now() - gwStartMs;
+        const twoMin = 120000;
+        const idx = Math.min(GATEWAY_SLOTS.length - 1, Math.floor(elapsed / twoMin));
+        const remMs = Math.max(0, ((idx + 1) * twoMin) - elapsed);
+        const sec = Math.ceil(remMs / 1000);
+        const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        const ss = String(sec % 60).padStart(2, '0');
+
+        const slot = GATEWAY_SLOTS[idx];
+        depositDraft.receiverPhone = slot.phone;
+        depositDraft.receiverName = slot.holder;
+
+        document.getElementById('gw-slot-tag').textContent = 'Gateway ' + (idx + 1) + ' / 3';
+        document.getElementById('gw-timer-box').textContent = mm + ':' + ss;
+        document.getElementById('gw-holder-name').textContent = slot.holder;
+        document.getElementById('gw-holder-phone').textContent = slot.phone;
+        document.getElementById('gw-amount-val').textContent = fmt(depositDraft.amount) + ' UGX';
+      }
+
+      window.copyGwNumber = function () {
+        const txt = document.getElementById('gw-holder-phone').textContent.trim();
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Copied ' + txt);
+      };
+
+      window.submitDepositConfirmation = function (e) {
+        e.preventDefault();
+        const u = getCurrentUser();
+        if (!u || !depositDraft) return;
+        const txId = document.getElementById('dep-tx-id').value.trim();
+        const depId = 'DEP-' + Math.floor(100000 + Math.random() * 900000);
+        const nowStr = new Date().toLocaleString();
+
+        const queue = readJSON(KEYS.DEPOSITS, []);
+        queue.unshift({
+          id: depId,
+          userPhone: u.phone,
+          userName: u.name,
+          amount: depositDraft.amount,
+          sender: depositDraft.sender,
+          network: depositDraft.network,
+          receiverPhone: depositDraft.receiverPhone,
+          receiverName: depositDraft.receiverName,
+          txId: txId,
+          status: 'pending',
+          date: nowStr
+        });
+        writeJSON(KEYS.DEPOSITS, queue);
+
+        u.ledger.unshift({
+          id: depId,
+          type: 'Deposit Pending (' + depositDraft.network + ')',
+          amount: depositDraft.amount,
+          pos: true,
+          date: nowStr,
+          note: 'Sent to ' + depositDraft.receiverPhone + ' (' + depositDraft.receiverName + ')'
+        });
+        saveCurrentUser(u);
+        closeModal('deposit-modal');
+        resetDepositModal();
+        showToast('Deposit ' + depId + ' submitted for Admin approval!');
+        renderAll();
+      };
+
+      // =====================================================================
+      // WITHDRAWAL MODAL (4-DIGIT PIN, RECEIVER NAME, 12% FEE, 4-STRIKE LOCK)
+      // =====================================================================
+      window.openWithdrawModal = function () {
+        const u = getCurrentUser();
+        const s = getSettings();
+        if (!u) return;
+
+        document.getElementById('wdr-modal-title').textContent = 'Withdraw Funds (Min ' + fmt(s.minWithdraw) + ' UGX)';
+        document.getElementById('wdr-avail-bal').textContent = fmt(u.balance) + ' UGX';
+        document.getElementById('wdr-amount-input').min = s.minWithdraw;
+        document.getElementById('wdr-amount-input').value = '';
+        document.getElementById('wdr-pin-entry').value = '';
+        document.getElementById('wdr-receiver-name').value = u.name || '';
+        document.getElementById('wdr-receiver-phone').value = u.phone || '';
+        pickNetwork('wdr', 'MTN');
+        recalcWithdrawSummary();
+
+        const lockedBox = document.getElementById('wdr-locked-box');
+        const setupForm = document.getElementById('wdr-pin-setup-form');
+        const mainForm = document.getElementById('wdr-main-form');
+
+        if (u.withdrawLocked || (u.wrongPinAttempts || 0) >= 4) {
+          u.withdrawLocked = true;
+          saveCurrentUser(u);
+          lockedBox.classList.remove('hidden');
+          setupForm.classList.add('hidden');
+          mainForm.classList.add('hidden');
+          document.getElementById('wdr-locked-counter').textContent = 'Failed Attempts: ' + (u.wrongPinAttempts || 4) + ' / 4';
+        } else if (!u.withdrawPin) {
+          lockedBox.classList.add('hidden');
+          setupForm.classList.remove('hidden');
+          mainForm.classList.add('hidden');
+        } else {
+          lockedBox.classList.add('hidden');
+          setupForm.classList.add('hidden');
+          mainForm.classList.remove('hidden');
+          const left = Math.max(0, 4 - (u.wrongPinAttempts || 0));
+          document.getElementById('wdr-attempts-left').textContent = 'PIN Attempts Left: ' + left + ' / 4';
+        }
+
+        document.getElementById('withdraw-modal').classList.remove('hidden');
+      };
+
+      window.handleCreateWithdrawPin = function (e) {
+        e.preventDefault();
+        const u = getCurrentUser();
+        if (!u) return;
+        const p1 = document.getElementById('new-wdr-pin').value.trim();
+        const p2 = document.getElementById('confirm-wdr-pin').value.trim();
+        if (!/^\d{4}$/.test(p1)) {
+          showToast('PIN must be 4 digits (0-9).', 'error');
+          return;
+        }
+        if (p1 !== p2) {
+          showToast('PINs do not match.', 'error');
+          return;
+        }
+        u.withdrawPin = p1;
+        u.wrongPinAttempts = 0;
+        u.withdrawLocked = false;
+        saveCurrentUser(u);
+        document.getElementById('new-wdr-pin').value = '';
+        document.getElementById('confirm-wdr-pin').value = '';
+        showToast('4-Digit Withdrawal PIN created!');
+        openWithdrawModal();
+      };
+
+      window.recalcWithdrawSummary = function () {
+        const s = getSettings();
+        const gross = Number(document.getElementById('wdr-amount-input').value) || 0;
+        const feePct = Number(s.withdrawFee) || 12;
+        const fee = Math.round(gross * (feePct / 100));
+        const net = Math.max(0, gross - fee);
+        document.getElementById('wdr-sum-fee-label').textContent = 'Withdrawal Fee (' + feePct + '%):';
+        document.getElementById('wdr-sum-gross').textContent = fmt(gross) + ' UGX';
+        document.getElementById('wdr-sum-fee').textContent = '-' + fmt(fee) + ' UGX';
+        document.getElementById('wdr-sum-net').textContent = fmt(net) + ' UGX';
+      };
+
+      window.handleWithdrawSubmit = function (e) {
+        e.preventDefault();
+        const u = getCurrentUser();
+        const s = getSettings();
+        if (!u) return;
+
+        if (u.withdrawLocked || (u.wrongPinAttempts || 0) >= 4) {
+          openWithdrawModal();
+          return;
+        }
+
+        const pin = document.getElementById('wdr-pin-entry').value.trim();
+        if (pin !== String(u.withdrawPin)) {
+          u.wrongPinAttempts = (u.wrongPinAttempts || 0) + 1;
+          if (u.wrongPinAttempts >= 4) {
+            u.withdrawLocked = true;
+            saveCurrentUser(u);
+            openWithdrawModal();
+            showToast('4 wrong PIN attempts! Withdrawal is now LOCKED.', 'error');
+          } else {
+            const left = 4 - u.wrongPinAttempts;
+            saveCurrentUser(u);
+            document.getElementById('wdr-attempts-left').textContent = 'PIN Attempts Left: ' + left + ' / 4';
+            showToast('Wrong 4-digit PIN! ' + left + ' attempt(s) left before lock.', 'error');
+          }
+          return;
+        }
+
+        const amount = Number(document.getElementById('wdr-amount-input').value);
+        const receiverName = document.getElementById('wdr-receiver-name').value.trim();
+        const receiverPhone = document.getElementById('wdr-receiver-phone').value.trim();
+        const network = document.getElementById('wdr-network-val').value || 'MTN';
+
+        if (isNaN(amount) || amount < s.minWithdraw) {
+          showToast('Minimum withdrawal is ' + fmt(s.minWithdraw) + ' UGX.', 'error');
+          return;
+        }
+        if (amount > u.balance) {
+          showToast('Insufficient wallet balance.', 'error');
+          return;
+        }
+
+        u.wrongPinAttempts = 0;
+        const fee = Math.round(amount * ((Number(s.withdrawFee) || 12) / 100));
+        const net = amount - fee;
+        const wdrId = 'WDR-' + Math.floor(100000 + Math.random() * 900000);
+        const nowStr = new Date().toLocaleString();
+
+        u.balance -= amount;
+        u.totalWithdrawn = (u.totalWithdrawn || 0) + amount;
+        const rec = {
+          id: wdrId,
+          userPhone: u.phone,
+          userName: u.name,
+          receiverName: receiverName,
+          receiverPhone: receiverPhone,
+          network: network,
+          amount: amount,
+          fee: fee,
+          net: net,
+          status: 'pending',
+          date: nowStr
+        };
+        u.withdrawals = u.withdrawals || [];
+        u.withdrawals.unshift(rec);
+        u.ledger.unshift({
+          id: wdrId,
+          type: 'Withdrawal (' + network + ')',
+          amount: amount,
+          pos: false,
+          date: nowStr,
+          note: 'To ' + receiverName + ' (' + receiverPhone + ') • Net ' + fmt(net)
+        });
+        saveCurrentUser(u);
+
+        const globalW = readJSON(KEYS.WITHDRAWALS, []);
+        globalW.unshift(rec);
+        writeJSON(KEYS.WITHDRAWALS, globalW);
+
+        closeModal('withdraw-modal');
+        showToast('Withdrawal ' + wdrId + ' submitted! Net payout: ' + fmt(net) + ' UGX.');
+        renderAll();
+      };
+
+      // =====================================================================
+      // EXPRESS DELIVERY & OFFICIAL RECEIPTS
+      // =====================================================================
+      function isFreeDeliveryNow(s) {
+        return Boolean(s.freeDeliveryActive && Number(s.freeDeliveryEndsAt || 0) > Date.now());
+      }
+
+      window.pinGpsLocation = function () {
+        document.getElementById('delivery-location').value = 'Mbarara / Kololo Express Zone';
+        renderDeliverySummary();
+        showToast('Location pinned!');
+      };
+
+      window.addToCart = function (id) {
+        cart[id] = (cart[id] || 0) + 1;
+        renderDeliverySummary();
+        showToast('Meal added to order.');
+      };
+
+      window.changeCartQty = function (id, d) {
+        const n = (cart[id] || 0) + d;
+        if (n <= 0) delete cart[id];
+        else cart[id] = n;
+        renderDeliverySummary();
+      };
+
+      function renderDelivery() {
+        document.getElementById('delivery-meals-list').innerHTML = DELIVERY_MEALS.map(function (m) {
+          return (
+            '<div class="dark-card" style="padding:10px; display:flex; align-items:center; gap:10px;">' +
+              '<img src="' + esc(m.image) + '" onerror="this.onerror=null;this.style.display=\'none\';" style="width:58px; height:58px; border-radius:11px; object-fit:cover; flex-shrink:0;" />' +
+              '<div style="flex:1; min-width:0;">' +
+                '<div style="font-size:12px; font-weight:800; color:#fff;">' + esc(m.name) + '</div>' +
+                '<div style="font-size:10px; color:var(--text-secondary);">' + esc(m.desc) + '</div>' +
+                '<div style="font-size:12px; font-weight:900; color:#fbbf24; margin-top:3px;">' + fmt(m.price) + ' UGX</div>' +
+              '</div>' +
+              '<button type="button" onclick="addToCart(\'' + m.id + '\')" class="btn-header-pill" style="padding:7px 11px;">+ Add</button>' +
+            '</div>'
+          );
+        }).join('');
+
+        renderDeliverySummary();
+
+        const u = getCurrentUser();
+        const rcps = (u && u.receipts) || [];
+        document.getElementById('user-receipts-list').innerHTML = rcps.length
+          ? rcps.map(function (r) {
+              return (
+                '<div style="background:#0d0f14; border:1px solid var(--border-subtle); border-radius:11px; padding:9px 11px; display:flex; align-items:center; justify-content:space-between;">' +
+                  '<div>' +
+                    '<div style="font-size:12px; font-weight:800; color:#fff;">' + esc(r.id) + ' • ' + fmt(r.total) + ' UGX</div>' +
+                    '<div style="font-size:10px; color:var(--text-secondary);">' + esc(r.location) + '</div>' +
+                  '</div>' +
+                  '<button type="button" onclick="viewReceipt(\'' + r.id + '\')" class="btn-icon-dark" style="font-size:10px;">View Receipt</button>' +
+                '</div>'
+              );
+            }).join('')
+          : '<div style="font-size:11px; color:var(--text-muted);">No receipts yet.</div>';
+      }
+
+      window.renderDeliverySummary = function () {
+        const s = getSettings();
+        const free = isFreeDeliveryNow(s);
+        const banner = document.getElementById('delivery-fee-banner');
+        if (banner) {
+          banner.textContent = free
+            ? '6-Day Free Delivery Offer Active: Transport Fee is 0 UGX.'
+            : 'Standard Transport Fee: ' + fmt(s.transportFee) + ' UGX depending on location.';
+        }
+
+        let sub = 0;
+        const lines = [];
+        DELIVERY_MEALS.forEach(function (m) {
+          const q = cart[m.id] || 0;
+          if (q > 0) {
+            sub += m.price * q;
+            lines.push(
+              '<div style="display:flex; justify-content:space-between; align-items:center; padding:4px 0;">' +
+                '<span>' + q + 'x ' + esc(m.name) + '</span>' +
+                '<div style="display:flex; align-items:center; gap:6px;">' +
+                  '<button type="button" onclick="changeCartQty(\'' + m.id + '\',-1)" class="btn-icon-dark" style="padding:2px 7px;">-</button>' +
+                  '<strong>' + fmt(m.price * q) + '</strong>' +
+                  '<button type="button" onclick="changeCartQty(\'' + m.id + '\',1)" class="btn-icon-dark" style="padding:2px 7px;">+</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }
+        });
+
+        document.getElementById('delivery-cart-box').innerHTML = lines.length ? lines.join('') : 'No meals added yet.';
+        const fee = sub === 0 ? 0 : (free ? 0 : Number(s.transportFee || 40000));
+        document.getElementById('del-sub-val').textContent = fmt(sub) + ' UGX';
+        document.getElementById('del-fee-val').textContent = (sub > 0 && free) ? '0 UGX (FREE)' : fmt(fee) + ' UGX';
+        document.getElementById('del-tot-val').textContent = fmt(sub + fee) + ' UGX';
+      };
+
+      window.submitDeliveryOrder = function () {
+        const u = getCurrentUser();
+        const s = getSettings();
+        if (!u) return;
+        const loc = document.getElementById('delivery-location').value.trim();
+        if (!loc) {
+          showToast('Enter your delivery location first.', 'error');
+          return;
+        }
+        let sub = 0;
+        const items = [];
+        DELIVERY_MEALS.forEach(function (m) {
+          const q = cart[m.id] || 0;
+          if (q > 0) {
+            sub += m.price * q;
+            items.push({ name: m.name, qty: q, price: m.price });
+          }
+        });
+        if (!items.length) {
+          showToast('Add at least one KFC meal.', 'error');
+          return;
+        }
+        const fee = isFreeDeliveryNow(s) ? 0 : Number(s.transportFee || 40000);
+        const total = sub + fee;
+        if (u.balance < total) {
+          showToast('Insufficient wallet balance for ' + fmt(total) + ' UGX order.', 'error');
+          return;
+        }
+
+        const rcpId = 'RCP-' + Math.floor(100000 + Math.random() * 900000);
+        const nowStr = new Date().toLocaleString();
+        u.balance -= total;
+        u.receipts = u.receipts || [];
+        u.receipts.unshift({ id: rcpId, customer: u.name, phone: u.phone, location: loc, items: items, subtotal: sub, transport: fee, total: total, date: nowStr });
+        u.ledger.unshift({ id: rcpId, type: 'KFC Delivery Order', amount: total, pos: false, date: nowStr, note: 'To ' + loc });
+        saveCurrentUser(u);
+        cart = {};
+        renderAll();
+        viewReceipt(rcpId);
+        showToast('Delivery order placed! Receipt ' + rcpId + ' generated.');
+      };
+
+      window.viewReceipt = function (id) {
+        const u = getCurrentUser();
+        const r = (u && u.receipts || []).find(function (x) { return x.id === id; });
+        if (!r) return;
+        document.getElementById('rcp-modal-id').textContent = r.id + ' • ' + r.date;
+        document.getElementById('rcp-modal-body').innerHTML =
+          '<div style="background:#0d0f14; border-radius:10px; padding:9px;">' +
+            '<div><strong>Customer:</strong> ' + esc(r.customer) + ' (' + esc(r.phone) + ')</div>' +
+            '<div style="margin-top:3px;"><strong>Location:</strong> ' + esc(r.location) + '</div>' +
+          '</div>' +
+          r.items.map(function (it) {
+            return '<div style="display:flex; justify-content:space-between;"><span>' + it.qty + 'x ' + esc(it.name) + '</span><strong>' + fmt(it.qty * it.price) + ' UGX</strong></div>';
+          }).join('') +
+          '<div style="border-top:1px solid var(--border-subtle); padding-top:7px; display:flex; justify-content:space-between;"><span>Transport:</span><strong>' + (r.transport === 0 ? '0 UGX (FREE)' : fmt(r.transport) + ' UGX') + '</strong></div>' +
+          '<div style="display:flex; justify-content:space-between; font-size:14px; color:#34d399;"><strong>Total Paid:</strong><strong>' + fmt(r.total) + ' UGX</strong></div>';
+        document.getElementById('receipt-modal').classList.remove('hidden');
+      };
+
+      // =====================================================================
+      // PUBLIC WITHDRAWAL PROOF SCANNER (+200 UGX)
+      // =====================================================================
+      window.onProofFileSelected = function (e) {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          proofDataUrl = ev.target.result;
+          document.getElementById('proof-scan-img').src = proofDataUrl;
+          document.getElementById('proof-scan-preview-box').classList.remove('hidden');
+        };
+        reader.readAsDataURL(f);
+      };
+
+      function renderProofs() {
+        const u = getCurrentUser();
+        const wdrs = (u && u.withdrawals) || [];
+        const alertEl = document.getElementById('proof-status-alert');
+        const selEl = document.getElementById('proof-wdr-select');
+        const btnEl = document.getElementById('proof-scan-btn');
+
+        if (!wdrs.length) {
+          alertEl.style.color = '#ff5c77';
+          alertEl.textContent = 'No real withdrawal detected on your account yet. Withdraw first before submitting proof.';
+          selEl.innerHTML = '<option value="">No withdrawal record</option>';
+          btnEl.disabled = true;
+        } else {
+          alertEl.style.color = '#34d399';
+          alertEl.textContent = 'Verified: ' + wdrs.length + ' real withdrawal record(s) found on your account.';
+          btnEl.disabled = false;
+          selEl.innerHTML = wdrs.map(function (w) {
+            return '<option value="' + w.id + '">' + w.id + ' — ' + fmt(w.amount) + ' UGX (' + w.network + ')</option>';
+          }).join('');
+        }
+
+        const proofs = readJSON(KEYS.PROOFS, []);
+        document.getElementById('public-proofs-total').textContent = proofs.length;
+        document.getElementById('public-proofs-list').innerHTML = proofs.length
+          ? proofs.map(function (p) {
+              return (
+                '<div class="dark-card" style="display:flex; flex-direction:column; gap:7px;">' +
+                  '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                    '<div><strong style="font-size:12px;">' + esc(p.userName) + '</strong><div style="font-size:10px; color:var(--text-secondary);">' + esc(p.wdrId) + ' • Ref: ' + esc(p.ref) + '</div></div>' +
+                    '<span class="badge-green">+' + fmt(p.reward) + ' UGX</span>' +
+                  '</div>' +
+                  (p.img ? '<img src="' + p.img + '" style="width:100%; height:130px; object-fit:cover; border-radius:10px;" />' : '') +
+                  '<div style="font-size:10px; color:var(--text-muted);">' + esc(p.date) + '</div>' +
+                '</div>'
+              );
+            }).join('')
+          : '<div class="dark-card" style="text-align:center; font-size:11px; color:var(--text-muted);">No public proofs posted yet.</div>';
+      }
+
+      window.handleProofScan = function (e) {
+        e.preventDefault();
+        const u = getCurrentUser();
+        const s = getSettings();
+        if (!u) return;
+        const wdrId = document.getElementById('proof-wdr-select').value;
+        const ref = document.getElementById('proof-ref-input').value.trim();
+        const real = (u.withdrawals || []).find(function (w) { return w.id === wdrId; });
+        if (!real) {
+          showToast('No matching withdrawal found!', 'error');
+          return;
+        }
+        if (!proofDataUrl) {
+          showToast('Please attach your withdrawal screenshot.', 'error');
+          return;
+        }
+        const proofs = readJSON(KEYS.PROOFS, []);
+        if (proofs.some(function (p) { return p.wdrId === wdrId; })) {
+          showToast('Proof already submitted for this withdrawal.', 'error');
+          return;
+        }
+
+        const laser = document.getElementById('proof-scan-laser');
+        const cap = document.getElementById('proof-scan-caption');
+        laser.classList.remove('hidden');
+        cap.classList.remove('hidden');
+
+        setTimeout(function () {
+          laser.classList.add('hidden');
+          const reward = Number(s.proofReward) || 200;
+          const nowStr = new Date().toLocaleString();
+          proofs.unshift({ wdrId: wdrId, userName: u.name, ref: ref, img: proofDataUrl, reward: reward, date: nowStr });
+          writeJSON(KEYS.PROOFS, proofs);
+
+          u.balance += reward;
+          u.ledger.unshift({ id: 'PRF-' + Date.now(), type: 'Withdrawal Proof Reward', amount: reward, pos: true, date: nowStr, note: 'Verified ' + wdrId });
+          saveCurrentUser(u);
+
+          proofDataUrl = '';
+          document.getElementById('proof-ref-input').value = '';
+          document.getElementById('proof-img-file').value = '';
+          document.getElementById('proof-scan-preview-box').classList.add('hidden');
+          cap.classList.add('hidden');
+          showToast('Proof verified & published! +' + fmt(reward) + ' UGX earned.');
+          renderAll();
+        }, 1400);
+      };
+
+      // =====================================================================
+      // INVITE & CHAT WITH MANAGER
+      // =====================================================================
+      function renderTeam() {
+        const u = getCurrentUser();
+        const s = getSettings();
+        if (!u) return;
+        document.getElementById('comm-lv1-val').textContent = s.lv1 + '%';
+        document.getElementById('comm-lv2-val').textContent = s.lv2 + '%';
+        document.getElementById('comm-lv3-val').textContent = s.lv3 + '%';
+        document.getElementById('team-ref-code').textContent = u.refCode;
+        document.getElementById('team-ref-link').value = window.location.origin + window.location.pathname + '?ref=' + u.refCode;
+
+        const invites = u.invites || [];
+        document.getElementById('direct-invites-badge').textContent = invites.length;
+        document.getElementById('direct-invites-list').innerHTML = invites.length
+          ? invites.map(function (m) {
+              return '<div style="background:#0d0f14; border:1px solid var(--border-subtle); border-radius:10px; padding:8px 10px; display:flex; justify-content:space-between; font-size:12px;"><span>' + esc(m.name) + ' (' + esc(m.phone) + ')</span><strong style="color:#34d399;">+' + fmt(m.reward) + ' UGX</strong></div>';
+            }).join('')
+          : '<div style="font-size:11px; color:var(--text-muted);">No invited members yet.</div>';
+
+        const chats = readJSON(KEYS.CHATS, {});
+        const thread = chats[u.phone] || [];
+        const box = document.getElementById('manager-chat-messages');
+        box.innerHTML = thread.length
+          ? thread.map(function (m) {
+              const isMgr = m.sender === 'admin';
+              return (
+                '<div style="background:' + (isMgr ? 'rgba(228,0,43,0.16)' : '#171a23') + '; border:1px solid ' + (isMgr ? 'rgba(228,0,43,0.4)' : '#262a36') + '; border-radius:10px; padding:7px 9px; font-size:11px;">' +
+                  '<div style="font-size:9px; font-weight:800; color:' + (isMgr ? '#ff6b86' : '#fbbf24') + '; margin-bottom:2px;">' + (isMgr ? 'Manager (Private Reply)' : 'You') + ' • ' + esc(m.time || '') + '</div>' +
+                  '<div style="color:#f4f5f8;">' + esc(m.text) + '</div>' +
+                '</div>'
+              );
+            }).join('')
+          : '<div style="font-size:11px; color:var(--text-muted); text-align:center;">No messages yet. Message the Manager below.</div>';
+        box.scrollTop = box.scrollHeight;
+      }
+
+      window.copyInviteLink = function () {
+        const inp = document.getElementById('team-ref-link');
+        inp.select();
+        document.execCommand('copy');
+        showToast('Invite link copied!');
+      };
+
+      window.handleUserChatSend = function (e) {
+        e.preventDefault();
+        const u = getCurrentUser();
+        if (!u) return;
+        const inp = document.getElementById('manager-chat-input');
+        const text = inp.value.trim();
+        if (!text) return;
+        const chats = readJSON(KEYS.CHATS, {});
+        chats[u.phone] = chats[u.phone] || [];
+        chats[u.phone].push({ sender: 'user', text: text, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+        writeJSON(KEYS.CHATS, chats);
+        inp.value = '';
+        renderTeam();
+        showToast('Message sent to Manager.');
+      };
+
+      // =====================================================================
+      // WALLET LEDGER & BRANCHES MODAL
+      // =====================================================================
+      function renderWallet() {
+        const u = getCurrentUser();
+        if (!u) return;
+        document.getElementById('wallet-bal-val').textContent = fmt(u.balance) + ' UGX';
+        document.getElementById('wallet-wdr-val').textContent = fmt(u.totalWithdrawn || 0) + ' UGX';
+        const list = u.ledger || [];
+        document.getElementById('wallet-ledger-list').innerHTML = list.length
+          ? list.slice(0, 25).map(function (tx) {
+              return (
+                '<div style="display:flex; justify-content:space-between; align-items:center; background:#0d0f14; border:1px solid var(--border-subtle); border-radius:10px; padding:8px 10px; font-size:11px;">' +
+                  '<div style="min-width:0; padding-right:8px;">' +
+                    '<div style="font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + esc(tx.type) + '</div>' +
+                    '<div style="font-size:10px; color:var(--text-secondary);">' + esc(tx.note || '') + '</div>' +
+                  '</div>' +
+                  '<strong style="color:' + (tx.pos ? '#34d399' : '#ff5c77') + '; flex-shrink:0;">' + (tx.pos ? '+' : '-') + fmt(tx.amount) + '</strong>' +
+                '</div>'
+              );
+            }).join('')
+          : '<div style="font-size:11px; color:var(--text-muted);">No transactions yet.</div>';
+      }
+
+      window.openBranchesModal = function () {
+        const s = getSettings();
+        document.getElementById('hq-title').textContent = s.hqName;
+        document.getElementById('hq-addr').textContent = s.hqAddress;
+        document.getElementById('hq-hours').textContent = s.hqHours;
+        document.getElementById('branches-directory-list').innerHTML = getBranches().map(function (b) {
+          return '<div style="background:#0d0f14; border:1px solid var(--border-subtle); border-radius:10px; padding:9px 11px;"><div style="font-size:12px; font-weight:800; color:#fff;">' + esc(b.name) + '</div><div style="font-size:10px; color:var(--text-secondary); margin-top:2px;">' + esc(b.addr) + '</div></div>';
+        }).join('');
+        document.getElementById('branches-modal').classList.remove('hidden');
+      };
+
+      // =====================================================================
+      // ADMIN PANEL ACTIONS (0758878297 ONLY)
+      // =====================================================================
+      function renderAdmin() {
+        const u = getCurrentUser();
+        if (!isAdminUser(u)) return;
+        const s = getSettings();
+
+        const delBtn = document.getElementById('adm-del-toggle-btn');
+        if (delBtn) delBtn.textContent = isFreeDeliveryNow(s) ? 'ON' : 'OFF';
+
+        document.getElementById('set-welcome').value = s.welcomeBonus;
+        document.getElementById('set-invite').value = s.inviteBonus;
+        document.getElementById('set-mindep').value = s.minDeposit;
+        document.getElementById('set-minwdr').value = s.minWithdraw;
+        document.getElementById('set-rate').value = s.dailyRate;
+        document.getElementById('set-wdrfee').value = s.withdrawFee;
+        document.getElementById('set-days').value = s.cycleDays;
+        document.getElementById('set-proof').value = s.proofReward;
+        document.getElementById('set-lv1').value = s.lv1;
+        document.getElementById('set-lv2').value = s.lv2;
+        document.getElementById('set-lv3').value = s.lv3;
+
+        // Pending Deposits
+        const deps = readJSON(KEYS.DEPOSITS, []).filter(function (d) { return d.status === 'pending'; });
+        document.getElementById('adm-deposits-list').innerHTML = deps.length
+          ? deps.map(function (d) {
+              return (
+                '<div style="background:#0d0f14; border:1px solid var(--border-subtle); border-radius:11px; padding:9px; font-size:11px; display:flex; flex-direction:column; gap:6px;">' +
+                  '<div style="display:flex; justify-content:space-between;"><strong>' + esc(d.userName) + ' (' + esc(d.userPhone) + ')</strong><strong style="color:#34d399;">' + fmt(d.amount) + ' UGX</strong></div>' +
+                  '<div style="color:var(--text-secondary);">' + esc(d.network) + ' • To ' + esc(d.receiverPhone) + ' • Ref: ' + esc(d.txId) + '</div>' +
+                  '<div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">' +
+                    '<button type="button" onclick="adminApproveDep(\'' + d.id + '\')" class="btn-header-pill" style="justify-content:center;">Approve + Comm</button>' +
+                    '<button type="button" onclick="adminRejectDep(\'' + d.id + '\')" class="btn-secondary-dark" style="padding:6px;">Reject</button>' +
+                  '</div>' +
+                '</div>'
+              );
+            }).join('')
+          : '<div style="font-size:11px; color:var(--text-muted);">No pending deposits.</div>';
+
+        // Withdrawals
+        const wdrs = readJSON(KEYS.WITHDRAWALS, []);
+        document.getElementById('adm-withdrawals-list').innerHTML = wdrs.length
+          ? wdrs.slice(0, 15).map(function (w) {
+              return (
+                '<div style="background:#0d0f14; border:1px solid var(--border-subtle); border-radius:11px; padding:9px; font-size:11px; display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+                  '<div><strong>' + esc(w.receiverName) + ' (' + esc(w.network) + ' • ' + esc(w.receiverPhone) + ')</strong><div style="color:var(--text-secondary);">Net: ' + fmt(w.net) + ' UGX • ' + esc(w.status.toUpperCase()) + '</div></div>' +
+                  (w.status === 'pending' ? '<button type="button" onclick="adminPayWdr(\'' + w.id + '\')" class="btn-header-pill" style="padding:6px 10px;">Mark Paid</button>' : '') +
+                '</div>'
+              );
+            }).join('')
+          : '<div style="font-size:11px; color:var(--text-muted);">No withdrawals yet.</div>';
+
+        // Products Manage
+        document.getElementById('adm-products-list').innerHTML = getProducts().map(function (p) {
+          return (
+            '<div style="background:#0d0f14; border:1px solid var(--border-subtle); border-radius:10px; padding:8px; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11px;">' +
+              '<div style="min-width:0;"><strong style="display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + esc(p.name) + '</strong><span style="color:var(--text-secondary);">' + fmt(p.price) + ' UGX</span></div>' +
+              '<div style="display:flex; gap:5px; flex-shrink:0;">' +
+                '<button type="button" onclick="adminEditProd(\'' + p.id + '\')" class="btn-icon-dark" style="padding:4px 8px; font-size:10px;">Edit</button>' +
+                '<button type="button" onclick="adminDelProd(\'' + p.id + '\')" class="btn-icon-dark" style="padding:4px 8px; font-size:10px; color:#ff5c77;">Del</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        // Locked Accounts & All Users
+        const allUsers = Object.values(getUsers());
+        const locked = allUsers.filter(function (x) { return x.withdrawLocked || (x.wrongPinAttempts || 0) >= 4; });
+        document.getElementById('adm-locked-list').innerHTML = locked.length
+          ? locked.map(function (x) {
+              return (
+                '<div style="background:rgba(228,0,43,0.14); border:1px solid #e4002b; border-radius:10px; padding:8px 10px; display:flex; align-items:center; justify-content:space-between; font-size:11px;">' +
+                  '<div><strong>' + esc(x.name) + ' (' + esc(x.phone) + ')</strong><div style="color:#ff859b;">Locked (' + (x.wrongPinAttempts || 4) + '/4 wrong PIN)</div></div>' +
+                  '<button type="button" onclick="adminUnlockUser(\'' + esc(x.phone) + '\')" class="btn-header-pill" style="padding:6px 11px;">Unlock Withdraw</button>' +
+                '</div>'
+              );
+            }).join('')
+          : '<div style="font-size:11px; color:var(--text-muted);">No locked accounts.</div>';
+
+        document.getElementById('adm-users-list').innerHTML = allUsers.map(function (x) {
+          return (
+            '<div style="background:#0d0f14; border:1px solid var(--border-subtle); border-radius:10px; padding:8px 10px; font-size:11px; display:flex; flex-direction:column; gap:6px;">' +
+              '<div style="display:flex; justify-content:space-between;"><strong>' + esc(x.name) + ' (' + esc(x.phone) + ')</strong><strong style="color:#34d399;">' + fmt(x.balance) + ' UGX</strong></div>' +
+              '<div style="display:flex; gap:5px;">' +
+                '<button type="button" onclick="adminAdjBal(\'' + esc(x.phone) + '\',50000)" class="btn-icon-dark" style="font-size:10px;">+50k</button>' +
+                '<button type="button" onclick="adminAdjBal(\'' + esc(x.phone) + '\',100000)" class="btn-icon-dark" style="font-size:10px;">+100k</button>' +
+                '<button type="button" onclick="adminAdjBal(\'' + esc(x.phone) + '\',-50000)" class="btn-icon-dark" style="font-size:10px; color:#ff5c77;">-50k</button>' +
+                (x.withdrawLocked ? '<button type="button" onclick="adminUnlockUser(\'' + esc(x.phone) + '\')" class="btn-header-pill" style="font-size:10px; padding:4px 9px;">Unlock</button>' : '') +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        // Manager Inbox
+        const chats = readJSON(KEYS.CHATS, {});
+        const usersMap = getUsers();
+        const phones = Object.keys(chats).filter(function (p) { return Array.isArray(chats[p]) && chats[p].length; });
+        document.getElementById('adm-inbox-list').innerHTML = phones.length
+          ? phones.map(function (ph) {
+              const usr = usersMap[ph] || { name: ph };
+              return (
+                '<div style="background:#0d0f14; border:1px solid var(--border-subtle); border-radius:11px; padding:9px; display:flex; flex-direction:column; gap:6px;">' +
+                  '<strong style="font-size:12px; color:#fbbf24;">' + esc(usr.name) + ' (' + esc(ph) + ')</strong>' +
+                  chats[ph].map(function (m) {
+                    return '<div style="font-size:11px; color:' + (m.sender === 'admin' ? '#34d399' : '#f4f5f8') + ';"><strong>' + (m.sender === 'admin' ? 'Manager: ' : 'User: ') + '</strong>' + esc(m.text) + '</div>';
+                  }).join('') +
+                  '<form onsubmit="adminReplyChat(event,\'' + esc(ph) + '\')" style="display:flex; gap:6px;">' +
+                    '<input type="text" id="reply-box-' + esc(ph) + '" class="dark-input" required placeholder="Private reply..." style="padding:7px 9px; font-size:12px;" />' +
+                    '<button type="submit" class="btn-header-pill" style="padding:7px 11px;">Reply</button>' +
+                  '</form>' +
+                '</div>'
+              );
+            }).join('')
+          : '<div style="font-size:11px; color:var(--text-muted);">No messages in Manager inbox.</div>';
+      }
+
+      window.adminToggleDelivery = function () {
+        if (!isAdminUser(getCurrentUser())) return;
+        const s = getSettings();
+        s.freeDeliveryActive = !s.freeDeliveryActive;
+        if (s.freeDeliveryActive && Number(s.freeDeliveryEndsAt) <= Date.now()) s.freeDeliveryEndsAt = Date.now() + SIX_DAYS_MS;
+        writeJSON(KEYS.SETTINGS, s);
+        renderAll();
+      };
+
+      window.adminReset6Days = function () {
+        if (!isAdminUser(getCurrentUser())) return;
+        const s = getSettings();
+        s.freeDeliveryActive = true;
+        s.freeDeliveryEndsAt = Date.now() + SIX_DAYS_MS;
+        writeJSON(KEYS.SETTINGS, s);
+        renderAll();
+        showToast('6-Day Free Delivery timer reset!');
+      };
+
+      window.adminSaveSettings = function (e) {
+        e.preventDefault();
+        if (!isAdminUser(getCurrentUser())) return;
+        const s = getSettings();
+        s.welcomeBonus = Number(document.getElementById('set-welcome').value) || 7500;
+        s.inviteBonus = Number(document.getElementById('set-invite').value) || 100;
+        s.minDeposit = Number(document.getElementById('set-mindep').value) || 100000;
+        s.minWithdraw = Number(document.getElementById('set-minwdr').value) || 10000;
+        s.dailyRate = Number(document.getElementById('set-rate').value) || 27;
+        s.withdrawFee = Number(document.getElementById('set-wdrfee').value) || 12;
+        s.cycleDays = Number(document.getElementById('set-days').value) || 7;
+        s.proofReward = Number(document.getElementById('set-proof').value) || 200;
+        s.lv1 = Number(document.getElementById('set-lv1').value) || 10;
+        s.lv2 = Number(document.getElementById('set-lv2').value) || 5;
+        s.lv3 = Number(document.getElementById('set-lv3').value) || 1;
+        writeJSON(KEYS.SETTINGS, s);
+        renderAll();
+        showToast('Platform settings saved!');
+      };
+
+      window.adminPickProdFile = function (e) {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          adminProductImgData = ev.target.result;
+          showToast('Product image selected from files!');
+        };
+        reader.readAsDataURL(f);
+      };
+
+      window.adminEditProd = function (id) {
+        const p = getProducts().find(function (x) { return x.id === id; });
+        if (!p) return;
+        document.getElementById('adm-prod-id').value = p.id;
+        document.getElementById('adm-prod-name').value = p.name;
+        document.getElementById('adm-prod-price').value = p.price;
+        document.getElementById('adm-prod-badge').value = p.badge;
+        document.getElementById('adm-prod-desc').value = p.desc;
+        adminProductImgData = p.image;
+        document.getElementById('adm-prod-heading').textContent = 'Editing: ' + p.name;
+      };
+
+      window.adminResetProdForm = function () {
+        document.getElementById('adm-prod-id').value = '';
+        document.getElementById('adm-prod-name').value = '';
+        document.getElementById('adm-prod-price').value = '';
+        document.getElementById('adm-prod-badge').value = '';
+        document.getElementById('adm-prod-desc').value = '';
+        document.getElementById('adm-prod-file').value = '';
+        adminProductImgData = '';
+        document.getElementById('adm-prod-heading').textContent = 'Add / Edit KFC Product';
+      };
+
+      window.adminSaveProduct = function (e) {
+        e.preventDefault();
+        if (!isAdminUser(getCurrentUser())) return;
+        const id = document.getElementById('adm-prod-id').value.trim();
+        const name = document.getElementById('adm-prod-name').value.trim();
+        const price = Number(document.getElementById('adm-prod-price').value) || 100000;
+        const badge = document.getElementById('adm-prod-badge').value.trim();
+        const desc = document.getElementById('adm-prod-desc').value.trim();
+        const img = adminProductImgData || 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80';
+
+        const list = getProducts();
+        if (id) {
+          const idx = list.findIndex(function (x) { return x.id === id; });
+          if (idx !== -1) list[idx] = { id: id, name: name, price: price, badge: badge, desc: desc, image: img };
+        } else {
+          list.unshift({ id: 'p-' + Date.now(), name: name, price: price, badge: badge, desc: desc, image: img });
+        }
+        writeJSON(KEYS.PRODUCTS, list);
+        adminResetProdForm();
+        renderAll();
+        showToast('Product saved!');
+      };
+
+      window.adminDelProd = function (id) {
+        if (!isAdminUser(getCurrentUser())) return;
+        writeJSON(KEYS.PRODUCTS, getProducts().filter(function (x) { return x.id !== id; }));
+        renderAll();
+        showToast('Product deleted.');
+      };
+
+      window.adminApproveDep = function (depId) {
+        if (!isAdminUser(getCurrentUser())) return;
+        const q = readJSON(KEYS.DEPOSITS, []);
+        const d = q.find(function (x) { return x.id === depId; });
+        if (!d || d.status !== 'pending') return;
+        d.status = 'approved';
+        writeJSON(KEYS.DEPOSITS, q);
+
+        const users = getUsers();
+        const s = getSettings();
+        const u = users[d.userPhone];
+        const nowStr = new Date().toLocaleString();
+        if (u) {
+          u.balance = (u.balance || 0) + d.amount;
+          u.ledger.unshift({ id: d.id, type: 'Deposit Approved', amount: d.amount, pos: true, date: nowStr, note: 'Approved by Admin' });
+
+          const l1 = u.invitedBy;
+          if (l1 && users[l1]) {
+            const c1 = Math.round(d.amount * (s.lv1 / 100));
+            users[l1].balance += c1;
+            users[l1].teamBonus = (users[l1].teamBonus || 0) + c1;
+            users[l1].ledger.unshift({ id: 'C1-' + Date.now(), type: 'LV1 Commission (' + s.lv1 + '%)', amount: c1, pos: true, date: nowStr, note: 'From ' + u.name });
+
+            const l2 = users[l1].invitedBy;
+            if (l2 && users[l2]) {
+              const c2 = Math.round(d.amount * (s.lv2 / 100));
+              users[l2].balance += c2;
+              users[l2].teamBonus = (users[l2].teamBonus || 0) + c2;
+              users[l2].ledger.unshift({ id: 'C2-' + Date.now(), type: 'LV2 Commission (' + s.lv2 + '%)', amount: c2, pos: true, date: nowStr, note: 'From ' + u.name });
+
+              const l3 = users[l2].invitedBy;
+              if (l3 && users[l3]) {
+                const c3 = Math.round(d.amount * (s.lv3 / 100));
+                users[l3].balance += c3;
+                users[l3].teamBonus = (users[l3].teamBonus || 0) + c3;
+                users[l3].ledger.unshift({ id: 'C3-' + Date.now(), type: 'LV3 Commission (' + s.lv3 + '%)', amount: c3, pos: true, date: nowStr, note: 'From ' + u.name });
+              }
+            }
+          }
+        }
+        saveUsers(users);
+        renderAll();
+        showToast('Deposit approved & commissions distributed!');
+      };
+
+      window.adminRejectDep = function (depId) {
+        if (!isAdminUser(getCurrentUser())) return;
+        const q = readJSON(KEYS.DEPOSITS, []);
+        const d = q.find(function (x) { return x.id === depId; });
+        if (d) d.status = 'rejected';
+        writeJSON(KEYS.DEPOSITS, q);
+        renderAll();
+      };
+
+      window.adminPayWdr = function (wdrId) {
+        if (!isAdminUser(getCurrentUser())) return;
+        const q = readJSON(KEYS.WITHDRAWALS, []);
+        const w = q.find(function (x) { return x.id === wdrId; });
+        if (w) w.status = 'paid';
+        writeJSON(KEYS.WITHDRAWALS, q);
+        renderAll();
+        showToast('Withdrawal marked PAID.');
+      };
+
+      window.adminUnlockUser = function (phone) {
+        if (!isAdminUser(getCurrentUser())) return;
+        const users = getUsers();
+        if (users[phone]) {
+          users[phone].withdrawLocked = false;
+          users[phone].wrongPinAttempts = 0;
+          saveUsers(users);
+          renderAll();
+          showToast('Unlocked withdrawal for ' + phone);
+        }
+      };
+
+      window.adminAdjBal = function (phone, delta) {
+        if (!isAdminUser(getCurrentUser())) return;
+        const users = getUsers();
+        if (!users[phone]) return;
+        users[phone].balance = Math.max(0, (users[phone].balance || 0) + delta);
+        users[phone].ledger.unshift({ id: 'ADM-' + Date.now(), type: delta >= 0 ? 'Admin Credit' : 'Admin Debit', amount: Math.abs(delta), pos: delta >= 0, date: new Date().toLocaleString(), note: 'Admin adjustment' });
+        saveUsers(users);
+        renderAll();
+        showToast('Balance updated for ' + phone);
+      };
+
+      window.adminReplyChat = function (e, phone) {
+        e.preventDefault();
+        if (!isAdminUser(getCurrentUser())) return;
+        const inp = document.getElementById('reply-box-' + phone);
+        if (!inp || !inp.value.trim()) return;
+        const chats = readJSON(KEYS.CHATS, {});
+        chats[phone] = chats[phone] || [];
+        chats[phone].push({ sender: 'admin', text: inp.value.trim(), time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+        writeJSON(KEYS.CHATS, chats);
+        inp.value = '';
+        renderAdmin();
+        showToast('Private reply sent!');
+      };
+
+      // =====================================================================
+      // MASTER RENDER & LIVE TIMERS
+      // =====================================================================
+      function renderAll() {
+        const s = getSettings();
+        const u = getCurrentUser();
+        const authView = document.getElementById('auth-view');
+        const dashView = document.getElementById('dashboard-view');
+        const navBar = document.getElementById('bottom-nav-bar');
+        const headerBtn = document.getElementById('header-auth-pill');
+        const headerSub = document.getElementById('header-sub-text');
+
+        if (!u) {
+          authView.classList.remove('hidden');
+          dashView.classList.add('hidden');
+          navBar.classList.add('hidden');
+          headerBtn.innerHTML = '<span>Sign In</span>';
+          headerSub.textContent = s.dailyRate + '% Daily Yield • 7-Day Food Assets';
+          syncAdminInjection(null);
+          return;
+        }
+
+        authView.classList.add('hidden');
+        dashView.classList.remove('hidden');
+        navBar.classList.remove('hidden');
+        headerBtn.innerHTML = '<span>Logout</span>';
+        headerSub.textContent = u.name + (isAdminUser(u) ? ' • ADMIN' : ' • Partner');
+
+        syncAdminInjection(u);
+        renderInvest(u, s);
+        switchTab(activeTab);
+      }
+
+      function tickTimers() {
+        try {
+          const s = getSettings();
+          const rem = Math.max(0, Number(s.freeDeliveryEndsAt || 0) - Date.now());
+          const str = fmt6Days(rem);
+          const strip = document.getElementById('promo-countdown-strip');
+          if (strip) strip.textContent = 'FREE DELIVERY: ' + str;
+          const delTimer = document.getElementById('del-timer-pill');
+          if (delTimer) delTimer.textContent = str;
+
+          const u = getCurrentUser();
+          if (u && activeTab === 'invest') {
+            const act = (u.investments || []).filter(function (i) { return i.daysClaimed < i.cycleDays; });
+            if (act.length > 0) renderInvest(u, s);
+          }
+        } catch (e) {}
+      }
+
+      function boot() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const ref = params.get('ref');
+          if (ref) {
+            const inp = document.getElementById('reg-ref');
+            if (inp) inp.value = ref.toUpperCase();
+            setAuthMode('register');
+          }
+          renderAll();
+          setInterval(tickTimers, 1000);
+        } catch (err) {
+          const av = document.getElementById('auth-view');
+          if (av) av.classList.remove('hidden');
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
